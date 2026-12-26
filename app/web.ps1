@@ -1,9 +1,7 @@
-# Item Pictures - pictures from the internet: the shop website, image search, and one picture by its address
+# Item Pictures - pictures from the internet: the shop website, and one picture by its address
 #
 # Only addresses on the public internet are opened. Anything on this computer or the shop's own
 # network is refused, also when a website redirects there.
-
-$SearchPage = 'https://google.serper.dev/images'
 
 function Test-PublicAddress([Net.IPAddress]$ip) {
     if ($ip.IsIPv4MappedToIPv6) { $ip = $ip.MapToIPv4() }
@@ -32,7 +30,7 @@ function Assert-PublicUrl([Uri]$u) {
 }
 
 # Returns @{ type; bytes }
-function Get-Web([string]$url, [int]$max, [string]$post, [hashtable]$headers) {
+function Get-Web([string]$url, [int]$max) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $u = $null
     if (-not [Uri]::TryCreate($url, [UriKind]::Absolute, [ref]$u)) { Stop-With 'web_refused' }
@@ -43,21 +41,13 @@ function Get-Web([string]$url, [int]$max, [string]$post, [hashtable]$headers) {
         $q.AllowAutoRedirect = $false
         $q.UserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ItemPictures'
         $q.Accept = '*/*'
-        if ($headers) { foreach ($h in $headers.GetEnumerator()) { $q.Headers[$h.Key] = $h.Value } }
         $a = $null
         try {
-            if ($post) {
-                $q.Method = 'POST'; $q.ContentType = 'application/json'
-                $body = [Text.Encoding]::UTF8.GetBytes($post)
-                $q.ContentLength = $body.Length
-                $s = $q.GetRequestStream(); $s.Write($body, 0, $body.Length); $s.Close()
-            }
             $a = $q.GetResponse()
         } catch { Stop-With 'web_failed' }
         try {
             $code = [int]$a.StatusCode
             if ($code -ge 300 -and $code -lt 400) {
-                if ($post) { Stop-With 'web_failed' }
                 $next = $null
                 if (-not [Uri]::TryCreate($u, [string]$a.Headers['Location'], [ref]$next)) { Stop-With 'web_failed' }
                 $u = $next
@@ -75,7 +65,7 @@ function Get-Web([string]$url, [int]$max, [string]$post, [hashtable]$headers) {
 }
 
 function Get-WebPicture([string]$url) {
-    $r = Get-Web $url 15000000 '' $null
+    $r = Get-Web $url 15000000
     $type = $r.type.Split(';')[0].Trim().ToLowerInvariant()
     if ($type -notmatch '^image/(jpeg|jpg|png|webp|gif|bmp|avif)$') { Stop-With 'web_failed' }
     return @{ type = $type; bytes = $r.bytes }
@@ -84,10 +74,5 @@ function Get-ShopPage([int]$page) {
     if ($page -lt 1 -or $page -gt 40) { Stop-With 'web_refused' }
     $shop = (Get-Setting 'shop_url').TrimEnd('/')
     if (-not $shop) { Stop-With 'no_shop' }
-    return (Get-Web ($shop + '/wp-json/wc/store/v1/products?per_page=100&page=' + $page) 6000000 '' $null).bytes   # WooCommerce's public list
-}
-function Find-WebPictures([string]$words) {
-    $key = Get-Setting 'image_search_key'
-    if (-not $key) { Stop-With 'no_search' }
-    return (Get-Web $SearchPage 3000000 ('{"q":' + (ConvertTo-JsonText (Limit $words 200)) + ',"num":30}') @{ 'X-API-KEY' = $key }).bytes
+    return (Get-Web ($shop + '/wp-json/wc/store/v1/products?per_page=100&page=' + $page) 6000000).bytes   # WooCommerce's public list
 }

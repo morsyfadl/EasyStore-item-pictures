@@ -52,7 +52,36 @@ main{min-height:0;display:grid;grid-template-columns:360px 1fr}
 .rows .has{color:var(--ok)}
 .rows .note{padding:14px;color:var(--muted)}
 
-.work{min-height:0;display:grid;grid-template-rows:auto auto 1fr auto}
+.work{min-height:0;display:flex;flex-direction:column}
+.work>*{flex:none}
+.work>.tray,.work>.web{flex:1 1 0;min-height:0}
+/* Google beside the item: the box, the search words, Google, then the chosen pictures as a thin strip */
+.work>.web{margin:10px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column}
+.web-top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line)}
+.web-top button{padding:3px 12px}
+#frame{flex:1;width:100%;min-height:0;border:0;color-scheme:light;background:#fff}
+main.web .drop{margin-top:12px;padding:10px 18px;border:3px dashed var(--ink)}
+main.web .drop.over{border-color:var(--brand)}
+main.web .look{margin-top:8px;padding:8px 10px}
+main.web .finds{max-height:88px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+main.web .finds button{height:84px}
+main.web .finds img{max-height:74px}
+main.web .finds:not(:has(button)){display:none}
+main.web .work{overflow:auto}
+main.web .work>.web{min-height:260px}
+main.web .bar{position:sticky;bottom:0}
+main.web .tray{flex:none;display:flex;gap:8px;padding:8px 18px;overflow-x:auto;overflow-y:hidden}
+main.web .tray .empty{display:none}
+main.web .tray:has(.empty){display:none}
+main.web .card{flex:none;flex-direction:row;align-items:center;content-visibility:visible;padding-inline-end:38px}
+main.web .card .pic{height:52px;width:64px;border:0;padding:3px;font-size:0}
+main.web .card img{max-height:46px}
+main.web .card .body{padding:0 4px;flex:none}
+main.web .card .code{font-size:18px}
+main.web .card .body>:not(.code){display:none}
+main.web .card.ready,main.web .card.done{border-color:var(--ok)}
+main.web .card .x{top:10px}
+.drop.wait{opacity:.55}
 .drop{margin:18px 18px 0;background:var(--paper);border:2px dashed #8E9199;border-radius:4px;padding:20px 24px;display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap}
 .drop.over{border-color:var(--brand);border-style:solid}
 .drop.target{border-color:var(--ink);border-style:solid}
@@ -93,7 +122,7 @@ main{min-height:0;display:grid;grid-template-columns:360px 1fr}
 .rows .line{display:flex;gap:4px;align-items:baseline}
 button.strong{font-weight:700;border:2px solid var(--ink);padding:9px 26px}
 button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.look{margin:12px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;grid-template-columns:1fr auto auto auto;gap:8px}
+.look{margin:12px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;grid-template-columns:1fr auto auto;gap:8px}
 .finds{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:38vh;overflow:auto}
 .finds:empty{display:none}
 .finds button{padding:4px;height:118px;display:grid;place-items:center;overflow:hidden;position:relative}
@@ -127,6 +156,21 @@ progress{width:220px;height:12px;accent-color:var(--ok)}
 .pair button{flex:1;padding:6px 4px}
 .done-view .more{grid-column:1/-1;justify-self:center}
 
+.help-view{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 40px;padding:0 28px;scroll-behavior:smooth}
+.help-view nav{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;align-items:flex-start;padding:26px 0;gap:2px}
+.help-view nav button{text-align:start;color:var(--ink)}
+.help-view>div{max-width:760px;padding:4px 0 40px}
+.help-view section{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px 22px;margin-top:18px;scroll-margin-top:14px}
+.help-view h2{margin:0 0 6px;font-size:19px}
+.help-view p,.help-view ol,.help-view ul{margin:6px 0}
+.help-view ol,.help-view ul{padding-inline-start:24px}
+.help-view li{margin:7px 0}
+.help-view table{border-collapse:collapse;width:100%;margin-top:6px}
+.help-view td{border-top:1px solid #E4E5E9;padding:9px 0;vertical-align:top}
+.help-view td:first-child{font-weight:700;width:36%;padding-inline-end:16px}
+.help-view .key{display:inline-block;border:1px solid #8E9199;border-radius:3px;padding:0 8px;background:#F3F4F6;font-weight:700;line-height:1.5}
+.help-view .about{color:var(--muted);margin:22px 0 12px}
+#help{color:#fff;font-weight:700}
 dialog{border:1px solid var(--ink);border-radius:4px;padding:24px;max-width:480px;width:calc(100% - 40px);color:var(--ink)}
 dialog::backdrop{background:rgba(20,22,26,.55)}
 dialog h2{margin:0 0 8px;font-size:20px}
@@ -136,7 +180,7 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
 #gate div{max-width:520px;text-align:center}
 #gate h2{margin:0 0 6px}
 #gate p{margin:0 0 18px;white-space:pre-line}
-@media (max-width:820px){main{grid-template-columns:1fr;grid-template-rows:240px 1fr}.shelf{border-inline-end:0;border-bottom:1px solid var(--line)}}
+@media (max-width:820px){.help-view{grid-template-columns:1fr}.help-view nav{display:none}main{grid-template-columns:1fr;grid-template-rows:240px 1fr}.shelf{border-inline-end:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -175,9 +219,13 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
       <input type="file" id="folder" webkitdirectory hidden>
     </div>
     <div><form class="look" id="look" hidden>
-        <input type="search" id="words" autocomplete="off" dir="auto"><button class="dark" id="find" data-t="find"></button><button type="button" id="google" data-t="google"></button><button type="button" id="skip" data-t="skip"></button>
+        <input type="search" id="words" autocomplete="off" dir="auto"><button class="dark" id="google" data-t="google"></button><button type="button" id="skip" data-t="skip"></button>
         <div class="finds" id="finds"></div>
       </form><div class="alert" id="alert" role="alert" hidden><p id="alertText"></p><button id="alertClose" data-t="ok"></button></div></div>
+    <div class="web" id="web" hidden>
+      <div class="web-top"><button id="googleClose" data-t="googleClose"></button><button class="text" id="googleOut" data-t="googleOut"></button></div>
+      <iframe id="frame" title="Google"></iframe>
+    </div>
     <div class="tray" id="tray"></div>
     <div class="bar" id="bar" hidden>
       <div class="sum" id="sum" aria-live="polite"></div>
@@ -199,10 +247,19 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
   <div class="done-view who-view"><h2 data-t="whoTitle"></h2><div id="bars"></div><table><thead><tr><th data-t="whoName"></th><th data-t="whoWeek"></th><th data-t="whoAll"></th></tr></thead><tbody id="whoRows"></tbody></table></div>
 </main>
 
+<main id="viewHelp" hidden>
+  <div class="done-view help-view">
+    <nav id="helpNav"></nav>
+    <div><div id="helpBody"></div>
+      <p class="about"><span id="ver"></span> <button class="text" id="repo" data-t="repo"></button></p>
+      <button class="dark" id="helpBack" data-t="helpBack"></button></div>
+  </div>
+</main>
+
 <dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
 <dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><div class="names" id="names"></div><label for="name" id="newName" data-t="newName"></label><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="strong" data-t="save"></button></div></form></dialog>
-<dialog id="helpBox"><h2 data-t="helpTitle"></h2><p data-t="helpText"></p><p id="ver" style="margin:0"></p><button class="text" id="repo" data-t="repo" style="padding-inline:0"></button><div class="do"><button class="main" id="helpClose" data-t="ok"></button></div></dialog>
 <div id="gate"><div><h2 id="gateTitle"></h2><p id="gateText"></p><button class="main" id="gateRetry" data-t="retry" hidden></button></div></div>
+<script src="/guide.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

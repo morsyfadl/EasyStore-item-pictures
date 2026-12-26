@@ -87,7 +87,7 @@ function Open-Window {
     $path = Find-Browser
     if ($path) { Start-Process -FilePath $path -ArgumentList $extra } else { Start-Process $Url }
 }
-# Google Images in an ordinary browser window with a profile of its own, apart from the program's window.
+# Google Images is normally shown inside the program's window. This opens it in a separate one, if that ever stops working.
 # The address is fixed here; only the search words come from the page. The next search opens as a tab in the same window.
 function Get-GoogleUrl([string]$words) { return 'https://www.google.com/search?udm=2&q=' + [Uri]::EscapeDataString((Limit $words.Trim() 200)) }
 function Open-Google([string]$words) {
@@ -101,6 +101,7 @@ $Static = @{
     '/'                      = @('page.html', 'text/html; charset=utf-8')
     '/icon.ico'              = @('icon.ico', 'image/x-icon')
     '/app.js'                = @('app.js', 'text/javascript; charset=utf-8')
+    '/guide.js'              = @('guide.js', 'text/javascript; charset=utf-8')
     '/fonts/arabic-400.woff2' = @('fonts\arabic-400.woff2', 'font/woff2')
     '/fonts/arabic-700.woff2' = @('fonts\arabic-700.woff2', 'font/woff2')
     '/fonts/latin-400.woff2'  = @('fonts\latin-400.woff2', 'font/woff2')
@@ -112,7 +113,7 @@ function Send($res, [int]$status, [string]$type, [byte[]]$body) {
     $res.Headers['Cache-Control'] = 'no-store'
     $res.Headers['X-Content-Type-Options'] = 'nosniff'
     $res.Headers['Referrer-Policy'] = 'no-referrer'
-    $res.Headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://*.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    $res.Headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     $res.ContentLength64 = $body.Length
     if ($body.Length) { $res.OutputStream.Write($body, 0, $body.Length) }
     $res.Close()
@@ -165,12 +166,11 @@ function Invoke-Api([string]$name, $req, $res) {
         'items' {
             $cn = Get-Db
             $full = [int](Read-Value $cn 'can_stock' $null $null) -eq 1
-            $search = 'false'; if (Get-Setting 'image_search_key') { $search = 'true' }
             $shop = 'false'; if (Get-Setting 'shop_url') { $shop = 'true' }
             $t = Read-Table $cn $(if ($full) { 'items_full' } else { 'items' }) $null
             $inv = [Globalization.CultureInfo]::InvariantCulture
             $b = New-Object Text.StringBuilder
-            [void]$b.Append('{"version":').Append((ConvertTo-JsonText $Version)).Append(',"stock":').Append($(if ($full) { 'true' } else { 'false' })).Append(',"search":').Append($search).Append(',"shop":').Append($shop).Append(',"items":[')
+            [void]$b.Append('{"version":').Append((ConvertTo-JsonText $Version)).Append(',"stock":').Append($(if ($full) { 'true' } else { 'false' })).Append(',"shop":').Append($shop).Append(',"items":[')
             $sep = ''
             foreach ($r in $t.Rows) {
                 [void]$b.Append($sep).Append('[').Append([int]$r['ID']).Append(',').Append((ConvertTo-JsonText ([string]$r['Code']))).Append(',').Append((ConvertTo-JsonText ([string]$r['Name']))).Append(',').Append([int]$r['Active']).Append(',').Append([int]$r['HasPic'])
@@ -209,7 +209,6 @@ function Invoke-Api([string]$name, $req, $res) {
             Send-Json $res ('{"people":[' + ($rows -join ',') + ']}')
         }
         'shop'   { Send $res 200 'application/json; charset=utf-8' (Get-ShopPage ([int]$q['page'])) }
-        'search' { Send $res 200 'application/json; charset=utf-8' (Find-WebPictures ([string]$q['q'])) }
         'google' { Open-Google ([string]$q['q']); Send-Json $res '{"ok":true}' }
         'fetch'  { $w = Get-WebPicture ([string]$q['url']); Send $res 200 $w.type $w.bytes }
         'repo' { Start-Process 'https://github.com/morsyfadl/EasyStore-item-pictures'; Send-Json $res '{"ok":true}' }   # this one address only

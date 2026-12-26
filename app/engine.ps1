@@ -132,7 +132,7 @@ function Get-Db {
 }
 function Close-Db { if ($script:Db) { try { $script:Db.Dispose() } catch { } }; $script:Db = $null }
 
-# image_search_key and shop_url: kept in the database, never in these files
+# shop_url: kept in the database, never in these files
 function Get-Setting([string]$name) {
     $cn = Get-Db
     if ([int](Read-Value $cn 'can_settings' $null $null) -ne 1) { return '' }

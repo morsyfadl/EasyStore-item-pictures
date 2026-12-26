@@ -34,6 +34,7 @@ A small Windows program that lets staff add pictures to the items in their Easy 
 
 - هتلاقي أيقونة **Item Pictures** على سطح المكتب. افتح البرنامج منها كل مرة.
 - أول ما يفتح، اختار اسمك أو اكتبه.
+- شرح الاستخدام كله في زرار **المساعدة** فوق.
 - البرنامج بيحدّث نفسه لوحده، فمش هتحتاج تكرر الخطوات دي.
 
 ### لو مفيش زرار Run anyway
@@ -51,7 +52,7 @@ Press **More info**, then **Run anyway** (pictures above). It appears because th
 - It puts a picture on an item that has none, and takes off a picture that it added itself.
 - It works as a database user that the server allows to change only the item picture. It checks this at every connection and stops if it is not true.
 - Every change is written to a log table in the same database.
-- Pictures can come from this computer, the clipboard, the company's website, or Google Images, which opens in a browser window beside the program. The website address is kept in the database, not here.
+- Pictures can come from this computer, the clipboard, the company's website, or Google Images, which is shown inside the program. The website address is kept in the database, not here.
 
 ## No secrets here
 
@@ -65,7 +66,7 @@ An installed copy looks at `release/latest.json` each time it opens. A new versi
 
 | Folder | What it is |
 |---|---|
-| `app` | The program: `server.ps1` (window), `engine.ps1` (all database statements), `update.ps1`, `page.html`, `app.js` |
+| `app` | The program: `server.ps1` (window), `engine.ps1` (all database statements), `update.ps1`, `page.html`, `app.js`, `guide.js` (the user guide) |
 | `setup` | Install, launch and uninstall. `Item Pictures.exe` is built from `tools/exe` |
 | `tools` | Signing and publishing a new version, owner only |
 | `docs` | Pictures for this page |
