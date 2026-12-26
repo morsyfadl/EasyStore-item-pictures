@@ -34,6 +34,7 @@ const GUIDE = {
       '*أول مرة بس:* Edge ممكن يسأل عن الحافظة (clipboard). دوس Allow أو السماح.',
       '*لو الصورة ماظهرتش لوحدها:* حرّك الماوس على المربع اللي فوق ودوس Ctrl+V.',
       'سحب الصورة من Google للمربع مش هينفع، المتصفح بيمنعه. استخدم Copy image.',
+      '*لو Google طلب حاجة أو شكله مقطوع:* دوس {googleTop}.',
       '*لو Google مش ظاهر:* دوس {googleOut}، وانسخ الصورة من هناك، وارجع هنا والصقها بـ Ctrl+V.'],
     ['صور من الجهاز',
       { list: [
@@ -128,6 +129,7 @@ const GUIDE = {
       '*First time only:* Edge may ask about the clipboard. Press Allow.',
       '*If the picture does not open by itself:* move the mouse over the box above and press Ctrl+V.',
       'Dragging a picture from Google to the box does not work, because the browser blocks it. Use Copy image.',
+      '*If Google asks for something or looks cut off:* press {googleTop}.',
       '*If Google does not show:* press {googleOut}, copy the picture there, then come back and paste it with Ctrl+V.'],
     ['Pictures from this computer',
       { list: [
@@ -194,6 +196,9 @@ const GUIDE = {
 
 /* What changed, newest first. Shown once after an update, and at the end of the guide. */
 const NEWS = [
+  ['1.6.2', {
+    ar: ['خانة البحث والأزرار بتاعة Google اتشالت من جوه البرنامج، فالصور ظاهرة على مساحة أكبر. اكتب كلام البحث في الخانة اللي فوق.'],
+    en: ['Google\'s own search box and tabs are hidden inside the program, so there is more room for the pictures. Type the search words in the box above.'] }],
   ['1.6.1', {
     ar: [
       'قبل ما أي صورة تتضاف لصنف، بتظهرلك كبيرة جنب الكود والاسم وتأكد عليها. البرنامج مش بينتقل للصنف اللي بعده غير بعد {yes}.',
