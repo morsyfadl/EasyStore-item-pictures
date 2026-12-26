@@ -196,6 +196,9 @@ const GUIDE = {
 
 /* What changed, newest first. Shown once after an update, and at the end of the guide. */
 const NEWS = [
+  ['1.6.3', {
+    ar: ['زراير التبديل والشيل في صفحة {tabDone} بقت على خط واحد.', 'الاسم والوقت تحت كل صورة بقوا مترتبين صح.', 'اسم الصنف بقى تحت الكود بالظبط.'],
+    en: ['The Replace and Remove buttons on the {tabDone} page are in one line.', 'The name and time under each picture are in the right order.'] }],
   ['1.6.2', {
     ar: ['خانة البحث والأزرار بتاعة Google اتشالت من جوه البرنامج، فالصور ظاهرة على مساحة أكبر. اكتب كلام البحث في الخانة اللي فوق.'],
     en: ['Google\'s own search box and tabs are hidden inside the program, so there is more room for the pictures. Type the search words in the box above.'] }],

@@ -171,7 +171,10 @@ progress{width:220px;height:12px;accent-color:var(--ok)}
 .done-view{min-height:0;grid-column:1/-1;overflow:auto}
 .done-view .top{padding:18px 18px 0;color:var(--muted);display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .done-view .top input{max-width:330px}
-.pair{display:flex;gap:6px;margin-top:4px}
+/* an English name in the Arabic window sits under its code, on the right */
+[dir=rtl] .card .name,[dir=rtl] .card .site div,[dir=rtl] .sure .name,[dir=rtl] .sure .site div,[dir=rtl] .ask-list span{text-align:right}
+/* always at the bottom of the card, whatever the length of the name */
+.pair{display:flex;gap:6px;margin-top:auto;padding-top:8px}
 .pair button{flex:1;padding:6px 4px}
 .done-view .more{grid-column:1/-1;justify-self:center}
 

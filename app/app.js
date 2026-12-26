@@ -625,7 +625,7 @@ function drawDone() {
   tray.replaceChildren(...list.slice(0, shown).map(a => {
     const i = a.item, n = el('article', 'card'), pic = el('div', 'pic'), body = el('div', 'body'), nm = el('div', 'name', i.name), two = el('div', 'pair'), sw = el('button', '', t.swap), off = el('button', '', t.takeOff);
     pic.dataset.id = i.id; pic.append(el('span', 'spin')); nm.dir = 'auto';
-    const b = el('div', 'file', t.by(a.by.replace(/ \([^()]*\)$/, '')) + (lang === 'ar' ? '، ' : ', ') + t.ago(a.age)); b.title = a.by;
+    const b = el('div', 'file', t.by('\u2068' + a.by.replace(/ \([^()]*\)$/, '') + '\u2069') + (lang === 'ar' ? '، ' : ', ') + t.ago(a.age)); b.title = a.by;
     sw.onclick = () => takeOff(a, n, true); off.onclick = () => takeOff(a, n, false);
     two.append(sw, off); body.append(el('div', 'code', i.code), nm, b, two); n.append(pic, body); seen.observe(pic); return n;
   }));
