@@ -183,6 +183,7 @@ function Invoke-Api([string]$name, $req, $res) {
             Write-Log ('UNDO  item {0}  {1}  by {2}' -f $q['item'], $code, $q['who'])
             Send-Json $res '{"ok":true}'
         }
+        'repo' { Start-Process 'https://github.com/morsyfadl/EasyStore-item-pictures'; Send-Json $res '{"ok":true}' }   # this one address only
         'ping' { Send-Json $res '{"ok":true}' }
         'bye'  { $script:Bye = Get-Date; Send-Json $res '{"ok":true}' }
         default { Send $res 404 'text/plain' (New-Object byte[] 0) }

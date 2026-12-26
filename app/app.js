@@ -3,7 +3,7 @@
 const pics = n => n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n % 100 >= 3 && n % 100 <= 10 ? `${n} صور` : `${n} صورة`;
 const T = {
   ar: {
-    title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', help: 'مساعدة', lang: 'English',
+    title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', help: 'عن البرنامج', lang: 'English',
     count: (a, b) => `<b>${a}</b> من ${b} صنف ليهم صورة`, who: n => `الاسم: ${n}`,
     search: 'ابحث بالكود أو الاسم', onlyMissing: 'اللي من غير صورة بس',
     more: n => `و${n} صنف تاني. اكتب في البحث عشان تلاقيهم.`, none: 'مفيش صنف بالاسم أو الكود ده.', has: 'له صورة',
@@ -18,15 +18,15 @@ const T = {
     askTitle: n => `ترفع ${pics(n)} على Easy Store؟`, askText: 'راجعت إن كل صورة مطابقة لاسم الصنف؟', askYes: 'رفع', back: 'رجوع',
     sent: n => `تم رفع ${pics(n)}. لو الصنف مفتوح في Easy Store، اقفله وافتحه تاني عشان الصورة تظهر.`,
     noFiles: 'مفيش صور في اللي اخترته. لو بتسحب صورة من موقع، انسخها والصقها هنا.',
-    doneTop: 'كل الصور اللي اتضافت بالبرنامج ده، من أي جهاز. لو صورة غلط، بدّلها أو شيلها.', showMore: n => `اعرض كمان (${n})`, swap: 'بدّلها', swapTitle: c => `تبدّل صورة ${c}؟`, swapText: 'الصورة القديمة هتتشال دلوقتي، وبعدها ضيف الجديدة.', ver: v => `نسخة ${v}`, doneNone: 'لسه مفيش صور اتضافت.', takeOff: 'شيلها',
+    doneTop: 'كل الصور اللي اتضافت بالبرنامج ده، من أي جهاز. لو صورة غلط، بدّلها أو شيلها.', showMore: n => `اعرض كمان (${n})`, swap: 'بدّلها', swapTitle: c => `تبدّل صورة ${c}؟`, swapText: 'الصورة القديمة هتتشال دلوقتي، وبعدها ضيف الجديدة.', ver: v => `صور الأصناف، نسخة ${v}`, repo: 'صفحة البرنامج على GitHub', updated: v => `البرنامج اتحدث لنسخة ${v}.`, doneNone: 'لسه مفيش صور اتضافت.', takeOff: 'شيلها',
     offTitle: c => `تشيل صورة ${c}؟`, offText: 'الصنف نفسه مش هيتغير، الصورة بس اللي هتتشال.', offYes: 'شيل الصورة', by: n => `ضافها ${n}`, ago: s => s < 3600 ? `من ${Math.max(1, Math.round(s / 60))} دقيقة` : s < 86400 ? `من ${Math.round(s / 3600)} ساعة` : `من ${Math.round(s / 86400)} يوم`,
     nameTitle: 'اسمك إيه؟', nameText: 'بيتسجل مع كل صورة عشان نعرف مين ضافها.', save: 'حفظ', ok: 'تمام', retry: 'جرب تاني',
-    helpTitle: 'مساعدة', helpText: 'البرنامج بيضيف صور للأصناف بس. مايقدرش يغير اسم أو سعر أو كمية.\n\nالصنف اللي له صورة مش بيتلمس.\n\nأي نوع صورة ينفع: JPG و PNG و WEBP وغيرهم. البرنامج بيصغرها لوحده، والملف الأصلي عندك مابيتغيرش.\n\nقبل الرفع، اقفل الصنف لو مفتوح في Easy Store.\n\nأي مشكلة مش واضحة، كلم فضل.',
+    helpTitle: 'عن البرنامج', helpText: 'البرنامج بيضيف صور للأصناف بس. مايقدرش يغير اسم أو سعر أو كمية.\n\nالصنف اللي له صورة مش بيتلمس.\n\nأي نوع صورة ينفع: JPG و PNG و WEBP وغيرهم. البرنامج بيصغرها لوحده، والملف الأصلي عندك مابيتغيرش.\n\nقبل الرفع، اقفل الصنف لو مفتوح في Easy Store.\n\nأي مشكلة مش واضحة، كلم فضل.',
     loading: 'بيفتح Easy Store…', loadingText: 'ثواني.', gateTitle: 'مش قادر يكمل', closedTitle: 'البرنامج اتقفل', 
     err: { no_easystore: 'برنامج Easy Store مش متسطب على الجهاز ده.\nافتح البرنامج ده من جهاز عليه Easy Store.', no_server: 'مش قادر يوصل لـ Easy Store.\nاتأكد من النت وجرب تاني.', no_setup: 'البرنامج مش متفعل على Easy Store.\nكلم فضل.', too_many_rights: 'الصلاحيات مش مظبوطة، فالبرنامج وقف للأمان.\nكلم فضل.', has_picture: 'الصنف ده بقى له صورة، أو كوده اتغير.', bad_picture: 'الصورة دي مش مقبولة. جرب صورة تانية.', not_saved: 'الصورة ماتحفظتش. جرب تاني.', not_ours: 'الصورة دي اتغيرت من Easy Store، فمش هينفع تتشال من هنا.', no_name: 'اكتب اسمك الأول.', closed: 'اقفل الشباك ده وافتح Item Pictures من جديد.', other: 'حصلت مشكلة. جرب تاني، ولو اتكررت كلم فضل.' }
   },
   en: {
-    title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', help: 'Help', lang: 'عربي',
+    title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', help: 'About', lang: 'عربي',
     count: (a, b) => `<b>${a}</b> of ${b} items have a picture`, who: n => `Name: ${n}`,
     search: 'Search by code or name', onlyMissing: 'Only items without a picture',
     more: n => `${n} more. Type in the search to find them.`, none: 'No item with that code or name.', has: 'has picture',
@@ -41,10 +41,10 @@ const T = {
     askTitle: n => `Upload ${n} picture${n > 1 ? 's' : ''} to Easy Store?`, askText: 'Have you checked that each picture matches its item name?', askYes: 'Upload', back: 'Go back',
     sent: n => `${n} picture${n > 1 ? 's' : ''} uploaded. If an item is open in Easy Store, close and reopen it to see the picture.`,
     noFiles: 'No pictures in what you chose. To use a picture from a website, copy it and paste it here.',
-    doneTop: 'Every picture added with this tool, from any computer. If one is wrong, replace or remove it.', showMore: n => `Show more (${n})`, swap: 'Replace', swapTitle: c => `Replace the picture of ${c}?`, swapText: 'The old picture is removed now, then you add the new one.', ver: v => `Version ${v}`, doneNone: 'No pictures added yet.', takeOff: 'Remove',
+    doneTop: 'Every picture added with this tool, from any computer. If one is wrong, replace or remove it.', showMore: n => `Show more (${n})`, swap: 'Replace', swapTitle: c => `Replace the picture of ${c}?`, swapText: 'The old picture is removed now, then you add the new one.', ver: v => `Item Pictures, version ${v}`, repo: 'The program\'s page on GitHub', updated: v => `The program was updated to version ${v}.`, doneNone: 'No pictures added yet.', takeOff: 'Remove',
     offTitle: c => `Remove the picture of ${c}?`, offText: 'The item itself does not change, only its picture is removed.', offYes: 'Remove picture', by: n => `Added by ${n}`, ago: s => s < 3600 ? `${Math.max(1, Math.round(s / 60))} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`,
     nameTitle: 'What is your name?', nameText: 'It is saved with each picture so we know who added it.', save: 'Save', ok: 'OK', retry: 'Try again',
-    helpTitle: 'Help', helpText: 'This tool only adds item pictures. It cannot change a name, price or quantity.\n\nItems that already have a picture are never touched.\n\nAny picture type works: JPG, PNG, WEBP and others. The tool makes it smaller by itself; your original file does not change.\n\nBefore uploading, close the item if it is open in Easy Store.\n\nFor anything unclear, ask Fadl.',
+    helpTitle: 'About', helpText: 'This tool only adds item pictures. It cannot change a name, price or quantity.\n\nItems that already have a picture are never touched.\n\nAny picture type works: JPG, PNG, WEBP and others. The tool makes it smaller by itself; your original file does not change.\n\nBefore uploading, close the item if it is open in Easy Store.\n\nFor anything unclear, ask Fadl.',
     loading: 'Opening Easy Store…', loadingText: 'A few seconds.', gateTitle: 'Cannot continue', closedTitle: 'The tool has closed',
     err: { no_easystore: 'Easy Store is not installed on this computer.\nUse a computer that has Easy Store.', no_server: 'Cannot reach Easy Store.\nCheck the internet and try again.', no_setup: 'This tool is not enabled on Easy Store.\nAsk Fadl.', too_many_rights: 'The permissions are not right, so the tool stopped to be safe.\nAsk Fadl.', has_picture: 'This item now has a picture, or its code changed.', bad_picture: 'This picture is not accepted. Try another one.', not_saved: 'The picture was not saved. Try again.', not_ours: 'This picture was changed in Easy Store, so it cannot be removed here.', no_name: 'Enter your name first.', closed: 'Close this window and open Item Pictures again.', other: 'Something went wrong. Try again, and if it repeats ask Fadl.' }
   }
@@ -99,6 +99,9 @@ async function load() {
     gate();
     draw();
     if (!who) askName();
+    const last = store.get('version');
+    if (last && last !== version) notice(t.updated(version), true);
+    store.set('version', version);
   } catch (e) { gate(e.code === 'closed' ? t.closedTitle : t.gateTitle, explain(e), e.code !== 'closed'); }
 }
 // someone else may have added pictures meanwhile: refresh quietly when coming back to the window
@@ -376,7 +379,7 @@ $('tabAdd').onclick = () => tab(false); $('tabDone').onclick = () => tab(true);
 $('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; t = T[lang]; store.set('lang', lang); notice(); draw(); if (!$('viewDone').hidden) drawDone(); };
 $('q2').oninput = () => { shown = 60; drawDone(); };
 addEventListener('focus', refresh);
-$('who').onclick = askName; $('help').onclick = () => $('helpBox').showModal(); $('helpClose').onclick = () => $('helpBox').close();
+$('who').onclick = askName; $('help').onclick = () => $('helpBox').showModal(); $('repo').onclick = () => call('repo').catch(() => { }); $('helpClose').onclick = () => $('helpBox').close();
 $('alertClose').onclick = () => notice(); $('gateRetry').onclick = load; $('untarget').onclick = () => setTarget(null);
 $('q').oninput = drawRows; $('only').onchange = drawRows;
 $('pickFiles').onclick = () => $('files').click(); $('pickFolder').onclick = () => $('folder').click();

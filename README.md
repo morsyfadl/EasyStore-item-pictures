@@ -2,7 +2,7 @@
 
 A small Windows program that lets staff add pictures to the items in their Easy Store inventory system, many at once, instead of one by one. Not made by or connected to the makers of Easy Store.
 
-**[Download version 1.2.1](https://github.com/morsyfadl/EasyStore-item-pictures/raw/main/release/EasyStore%20Item%20Pictures%20Setup%201.2.1.exe)** and open it. If Windows blocks it, extract the newest `ItemPictures-x.y.z.zip` instead and open `Install.bat`. The computer needs Easy Store installed. The program must first be enabled on the database by its administrator.
+**[Download the newest version](https://github.com/morsyfadl/EasyStore-item-pictures/releases/latest)** (the Setup file) and open it. If Windows blocks it, extract the newest `ItemPictures-x.y.z.zip` instead and open `Install.bat`. The computer needs Easy Store installed. The program must first be enabled on the database by its administrator.
 
 ## What it can and cannot do
 

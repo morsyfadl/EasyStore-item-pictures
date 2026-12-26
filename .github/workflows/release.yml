@@ -30,17 +30,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           V: ${{ steps.check.outputs.version }}
         run: |
-          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            echo "::notice::Version $V is already on the Releases page. Nothing to do."
-            exit 0
-          fi
           cat > notes.md <<'N'
-          لتسطيب البرنامج أو تحديثه: نزّل ملف **Setup** وافتحه. لازم Easy Store يكون على الجهاز.
-          لو Windows ظهر له تحذير: More info وبعدها Run anyway.
+          <div dir="rtl">
+
+          لتسطيب البرنامج أو تحديثه، نزّل ملف Setup وافتحه. لازم Easy Store يكون على الجهاز.
+
+          لو Windows ظهر له تحذير، دوس More info وبعدها Run anyway.
+
+          </div>
+
+          ---
 
           **To install or update:** download the **Setup** file and open it. The computer needs Easy Store.
-          If Windows shows a warning: More info, then Run anyway. If it is blocked completely, extract the zip and open `Install.bat`.
+
+          If Windows shows a warning, press More info, then Run anyway. If it is blocked completely, extract the zip and open `Install.bat`.
           N
+          # every page gets the same instructions, older versions too
+          for T in $(gh release list --repo "$GITHUB_REPOSITORY" --json tagName --jq '.[].tagName'); do
+            gh release edit "$T" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+          done
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::notice::Version $V was already on the Releases page. Only the text was refreshed."
+            exit 0
+          fi
           gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "EasyStore Item Pictures $V" --notes-file notes.md \
             "release/EasyStore Item Pictures Setup $V.exe" "release/ItemPictures-$V.zip"
