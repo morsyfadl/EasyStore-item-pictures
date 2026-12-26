@@ -3,7 +3,10 @@
 const pics = n => n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n % 100 >= 3 && n % 100 <= 10 ? `${n} صور` : `${n} صورة`;
 const T = {
   ar: {
-    title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', help: 'عن البرنامج', lang: 'English',
+    title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', tabWho: 'مين ضاف كام', qty: n => `متاح ${n}`, off: 'غير نشط',
+    fromSite: n => `صور من موقعنا (${n})`, siteLoading: 'بيجيب صور الموقع…', find: 'دوّر على صور', finding: 'بيدوّر…', skip: 'اللي بعده', siteTag: 'موقعنا', noFinds: 'مفيش صور. غيّر الكلام وجرب تاني.', findHint: 'دوس على الصورة الصح.',
+    siteSays: 'على الموقع', sitePrice: p => `${p} جنيه`, checkSite: 'السعر مختلف عن الموقع، اتأكد إنه نفس الصنف', same: 'أيوه، نفس الصنف', siteAdded: n => `راجع ${pics(n)} من موقعنا قبل الرفع، ممكن الكود يكون لصنف تاني.`,
+    whoTitle: 'مين ضاف كام', whoName: 'الاسم', whoWeek: 'آخر 7 أيام', whoAll: 'الكل', goalStock: (a, b) => `الموجود في المخزن: ${a} من ${b} ليهم صورة`, goalAll: (a, b) => `كل الأصناف: ${a} من ${b}`, newName: 'أو اكتب اسم جديد', help: 'عن البرنامج', lang: 'English',
     count: (a, b) => `<b>${a}</b> من ${b} صنف ليهم صورة`, who: n => `الاسم: ${n}`,
     search: 'ابحث بالكود أو الاسم', onlyMissing: 'اللي من غير صورة بس',
     more: n => `و${n} صنف تاني. اكتب في البحث عشان تلاقيهم.`, none: 'مفيش صنف بالاسم أو الكود ده.', has: 'له صورة',
@@ -20,13 +23,16 @@ const T = {
     noFiles: 'مفيش صور في اللي اخترته. لو بتسحب صورة من موقع، انسخها والصقها هنا.',
     doneTop: 'كل الصور اللي اتضافت بالبرنامج ده، من أي جهاز. لو صورة غلط، بدّلها أو شيلها.', showMore: n => `اعرض كمان (${n})`, swap: 'بدّلها', swapTitle: c => `تبدّل صورة ${c}؟`, swapText: 'الصورة القديمة هتتشال دلوقتي، وبعدها ضيف الجديدة.', ver: v => `صور الأصناف، نسخة ${v}`, repo: 'صفحة البرنامج على GitHub', updated: v => `البرنامج اتحدث لنسخة ${v}.`, doneNone: 'لسه مفيش صور اتضافت.', takeOff: 'شيلها',
     offTitle: c => `تشيل صورة ${c}؟`, offText: 'الصنف نفسه مش هيتغير، الصورة بس اللي هتتشال.', offYes: 'شيل الصورة', by: n => `ضافها ${n}`, ago: s => s < 3600 ? `من ${Math.max(1, Math.round(s / 60))} دقيقة` : s < 86400 ? `من ${Math.round(s / 3600)} ساعة` : `من ${Math.round(s / 86400)} يوم`,
-    nameTitle: 'اسمك إيه؟', nameText: 'بيتسجل مع كل صورة عشان نعرف مين ضافها.', save: 'حفظ', ok: 'تمام', retry: 'جرب تاني',
+    nameTitle: 'مين بيستخدم البرنامج؟', nameText: 'بيتسجل مع كل صورة عشان نعرف مين ضافها.', save: 'حفظ', ok: 'تمام', retry: 'جرب تاني',
     helpTitle: 'عن البرنامج', helpText: 'البرنامج بيضيف صور للأصناف بس. مايقدرش يغير اسم أو سعر أو كمية.\n\nالصنف اللي له صورة مش بيتلمس.\n\nأي نوع صورة ينفع: JPG و PNG و WEBP وغيرهم. البرنامج بيصغرها لوحده، والملف الأصلي عندك مابيتغيرش.\n\nقبل الرفع، اقفل الصنف لو مفتوح في Easy Store.\n\nأي مشكلة مش واضحة، كلم فضل.',
     loading: 'بيفتح Easy Store…', loadingText: 'ثواني.', gateTitle: 'مش قادر يكمل', closedTitle: 'البرنامج اتقفل', 
-    err: { no_easystore: 'برنامج Easy Store مش متسطب على الجهاز ده.\nافتح البرنامج ده من جهاز عليه Easy Store.', no_server: 'مش قادر يوصل لـ Easy Store.\nاتأكد من النت وجرب تاني.', no_setup: 'البرنامج مش متفعل على Easy Store.\nكلم فضل.', too_many_rights: 'الصلاحيات مش مظبوطة، فالبرنامج وقف للأمان.\nكلم فضل.', has_picture: 'الصنف ده بقى له صورة، أو كوده اتغير.', bad_picture: 'الصورة دي مش مقبولة. جرب صورة تانية.', not_saved: 'الصورة ماتحفظتش. جرب تاني.', not_ours: 'الصورة دي اتغيرت من Easy Store، فمش هينفع تتشال من هنا.', no_name: 'اكتب اسمك الأول.', closed: 'اقفل الشباك ده وافتح Item Pictures من جديد.', other: 'حصلت مشكلة. جرب تاني، ولو اتكررت كلم فضل.' }
+    err: { no_easystore: 'برنامج Easy Store مش متسطب على الجهاز ده.\nافتح البرنامج ده من جهاز عليه Easy Store.', no_server: 'مش قادر يوصل لـ Easy Store.\nاتأكد من النت وجرب تاني.', no_setup: 'البرنامج مش متفعل على Easy Store.\nكلم فضل.', too_many_rights: 'الصلاحيات مش مظبوطة، فالبرنامج وقف للأمان.\nكلم فضل.', has_picture: 'الصنف ده بقى له صورة، أو كوده اتغير.', bad_picture: 'الصورة دي مش مقبولة. جرب صورة تانية.', not_saved: 'الصورة ماتحفظتش. جرب تاني.', not_ours: 'الصورة دي اتغيرت من Easy Store، فمش هينفع تتشال من هنا.', no_name: 'اكتب اسمك الأول.', web_failed: 'الصورة دي مش راضية تتحمل من موقعها. اختار واحدة تانية.', web_refused: 'العنوان ده مش مسموح.', no_search: 'البحث عن الصور لسه مش متفعل. كلم فضل.', closed: 'اقفل الشباك ده وافتح Item Pictures من جديد.', other: 'حصلت مشكلة. جرب تاني، ولو اتكررت كلم فضل.' }
   },
   en: {
-    title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', help: 'About', lang: 'عربي',
+    title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', tabWho: 'Who added what', qty: n => `stock ${n}`, off: 'inactive',
+    fromSite: n => `Pictures from our website (${n})`, siteLoading: 'Getting the website pictures…', find: 'Search for pictures', finding: 'Searching…', skip: 'Next item', siteTag: 'Our website', noFinds: 'No pictures. Change the words and try again.', findHint: 'Press the right picture.',
+    siteSays: 'On the website', sitePrice: p => `${p} EGP`, checkSite: 'The website price is different, check it is the same item', same: 'Yes, same item', siteAdded: n => `Check ${n} picture${n > 1 ? 's' : ''} from our website before uploading, a code can belong to another product there.`,
+    whoTitle: 'Who added what', whoName: 'Name', whoWeek: 'Last 7 days', whoAll: 'All', goalStock: (a, b) => `In stock: ${a} of ${b} have a picture`, goalAll: (a, b) => `All items: ${a} of ${b}`, newName: 'Or type a new name', help: 'About', lang: 'عربي',
     count: (a, b) => `<b>${a}</b> of ${b} items have a picture`, who: n => `Name: ${n}`,
     search: 'Search by code or name', onlyMissing: 'Only items without a picture',
     more: n => `${n} more. Type in the search to find them.`, none: 'No item with that code or name.', has: 'has picture',
@@ -43,10 +49,10 @@ const T = {
     noFiles: 'No pictures in what you chose. To use a picture from a website, copy it and paste it here.',
     doneTop: 'Every picture added with this tool, from any computer. If one is wrong, replace or remove it.', showMore: n => `Show more (${n})`, swap: 'Replace', swapTitle: c => `Replace the picture of ${c}?`, swapText: 'The old picture is removed now, then you add the new one.', ver: v => `Item Pictures, version ${v}`, repo: 'The program\'s page on GitHub', updated: v => `The program was updated to version ${v}.`, doneNone: 'No pictures added yet.', takeOff: 'Remove',
     offTitle: c => `Remove the picture of ${c}?`, offText: 'The item itself does not change, only its picture is removed.', offYes: 'Remove picture', by: n => `Added by ${n}`, ago: s => s < 3600 ? `${Math.max(1, Math.round(s / 60))} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`,
-    nameTitle: 'What is your name?', nameText: 'It is saved with each picture so we know who added it.', save: 'Save', ok: 'OK', retry: 'Try again',
+    nameTitle: 'Who is using the program?', nameText: 'It is saved with each picture so we know who added it.', save: 'Save', ok: 'OK', retry: 'Try again',
     helpTitle: 'About', helpText: 'This tool only adds item pictures. It cannot change a name, price or quantity.\n\nItems that already have a picture are never touched.\n\nAny picture type works: JPG, PNG, WEBP and others. The tool makes it smaller by itself; your original file does not change.\n\nBefore uploading, close the item if it is open in Easy Store.\n\nFor anything unclear, ask Fadl.',
     loading: 'Opening Easy Store…', loadingText: 'A few seconds.', gateTitle: 'Cannot continue', closedTitle: 'The tool has closed',
-    err: { no_easystore: 'Easy Store is not installed on this computer.\nUse a computer that has Easy Store.', no_server: 'Cannot reach Easy Store.\nCheck the internet and try again.', no_setup: 'This tool is not enabled on Easy Store.\nAsk Fadl.', too_many_rights: 'The permissions are not right, so the tool stopped to be safe.\nAsk Fadl.', has_picture: 'This item now has a picture, or its code changed.', bad_picture: 'This picture is not accepted. Try another one.', not_saved: 'The picture was not saved. Try again.', not_ours: 'This picture was changed in Easy Store, so it cannot be removed here.', no_name: 'Enter your name first.', closed: 'Close this window and open Item Pictures again.', other: 'Something went wrong. Try again, and if it repeats ask Fadl.' }
+    err: { no_easystore: 'Easy Store is not installed on this computer.\nUse a computer that has Easy Store.', no_server: 'Cannot reach Easy Store.\nCheck the internet and try again.', no_setup: 'This tool is not enabled on Easy Store.\nAsk Fadl.', too_many_rights: 'The permissions are not right, so the tool stopped to be safe.\nAsk Fadl.', has_picture: 'This item now has a picture, or its code changed.', bad_picture: 'This picture is not accepted. Try another one.', not_saved: 'The picture was not saved. Try again.', not_ours: 'This picture was changed in Easy Store, so it cannot be removed here.', no_name: 'Enter your name first.', web_failed: 'That picture could not be downloaded from its website. Choose another one.', web_refused: 'That address is not allowed.', no_search: 'Picture search is not enabled yet. Ask Fadl.', closed: 'Close this window and open Item Pictures again.', other: 'Something went wrong. Try again, and if it repeats ask Fadl.' }
   }
 };
 const MAX_SIDE = 800, QUALITY = 0.85, KEEP_BYTES = 300000;
@@ -58,9 +64,9 @@ const token = location.hash.slice(1) || sessionStorage.getItem('t') || '';
 try { sessionStorage.setItem('t', token); } catch { }
 history.replaceState(null, '', '/');
 
-let lang = store.get('lang') === 'en' ? 'en' : 'ar', t = T[lang], who = store.get('who');
+let lang = store.get('lang') === 'en' ? 'en' : 'ar', t = T[lang], who = '', people = [];
 let items = [], byId = new Map(), byCode = new Map();
-let version = '', loadedAt = 0;
+let version = '', loadedAt = 0, hasStock = false, canSearch = false, hasShop = false, site = new Map();
 let cards = [], nextId = 1, target = null, busy = false;
 
 /* ---------- talking to server.ps1 ---------- */
@@ -86,8 +92,10 @@ function notice(text, good) { $('alert').hidden = !text; $('alert').classList.to
 
 function takeItems(j) {
   const old = byId;
-  version = j.version; loadedAt = Date.now();
-  items = j.items.map(([id, code, name, active, has]) => Object.assign(old.get(id) || {}, { id, code, name, active: !!active, has: !!has, key: (code + ' ' + name).toLowerCase() }));
+  version = j.version; loadedAt = Date.now(); hasStock = j.stock; canSearch = j.search; hasShop = j.shop;
+  items = j.items.map(([id, code, name, active, has, stock = 0, price = 0]) => Object.assign(old.get(id) || {}, { id, code, name, active: !!active, has: !!has, stock, price, key: (code + ' ' + name).toLowerCase() }));
+  // in stock first; otherwise the order EasyStore gives. Nothing is left out.
+  items = [...items.filter(i => i.stock > 0), ...items.filter(i => !(i.stock > 0))];
   byId = new Map(items.map(i => [i.id, i]));
   byCode = new Map();
   for (const i of items) byCode.set(i.code, [...(byCode.get(i.code) || []), i]);
@@ -98,7 +106,7 @@ async function load() {
     takeItems(await call('items'));
     gate();
     draw();
-    if (!who) askName();
+    await loadPeople(); askName(); loadSite();
     const last = store.get('version');
     if (last && last !== version) notice(t.updated(version), true);
     store.set('version', version);
@@ -150,7 +158,7 @@ let preparing = 0;
 async function pump() {
   while (preparing < 3) {
     // pictures that will not be uploaded are never prepared
-    const c = cards.find(c => !c.blob && !c.broken && !c.working && c.item && !c.item.has && !c.done);
+    const c = cards.find(c => !c.blob && !c.broken && !c.working && c.item && !c.item.has && !c.done && c.file);
     if (!c) return;
     preparing++; c.working = true;
     prepare(c.file).then(b => { c.blob = b; }, () => { c.broken = true; })
@@ -188,6 +196,7 @@ function stateOf(c) {
   if (!c.item) return ['fix', t.noItem];
   if (c.item.has) return ['skip', t.hasPic];
   if (c.broken) return ['fix', t.broken];
+  if (c.check) return ['fix', t.checkSite];
   if (cards.some(o => o !== c && !o.done && o.item === c.item)) return ['fix', t.dup];
   if (!c.blob) return ['', t.working];
   if (c.problem) return ['ready', t.failed];
@@ -214,7 +223,7 @@ function picker(c) {
   return box;
 }
 function drawCard(c) {
-  const [cls, text] = stateOf(c), sig = [cls, text, c.item && c.item.id, lang].join('|');
+  const [cls, text] = stateOf(c), sig = [cls, text, c.item && c.item.id, lang, !!c.url].join('|');
   if (c.node && c.sig === sig) return c.node;
   const n = c.node && c.node.contains(document.activeElement) && c.sig && c.sig.split('|')[2] === sig.split('|')[2] && document.activeElement.tagName === 'INPUT' ? null : el('article', 'card ' + cls);
   if (!n) return c.node;                                  // someone is typing in this card
@@ -224,8 +233,10 @@ function drawCard(c) {
   const body = el('div', 'body');
   if (c.item) { const nm = el('div', 'name', c.item.name); nm.dir = 'auto'; body.append(el('div', 'code', c.item.code), nm); }
   else body.append(picker(c));
+  if (c.site) { const w = el('div', 'site', t.siteSays + (c.site.price ? ' (' + t.sitePrice(c.site.price) + ')' : '')), nm = el('div', '', c.site.name); nm.dir = 'auto'; w.append(nm); body.append(w); }
   const f = el('div', 'file', c.pasted ? t.pasted : c.file.name); f.dir = 'auto'; f.title = f.textContent;
   body.append(f, el('div', 'state', text));
+  if (c.check && !c.item.has && !c.done) { const y = el('button', 'same', t.same); y.onclick = () => { c.check = false; drawCards(); pump(); }; body.append(y); }
   n.append(pic, body);
   if (!c.done && !c.sending) { const x = el('button', 'x', '×'); x.title = t.remove; x.setAttribute('aria-label', t.remove); x.disabled = busy; x.onclick = () => { dropCards(o => o !== c); draw(); }; n.append(x); }
   if (c.node && c.node.isConnected) c.node.replaceWith(n);
@@ -252,7 +263,7 @@ function drawCards() {
 /* ---------- the shelf list ---------- */
 function search(q, missingOnly) {
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), code = q.trim().toUpperCase();
-  const r = items.filter(i => i.active && !(missingOnly && i.has) && words.every(w => i.key.includes(w)));
+  const r = items.filter(i => !(missingOnly && i.has) && words.every(w => i.key.includes(w)));
   return code ? r.sort((a, b) => (b.code === code) - (a.code === code) || b.code.startsWith(code) - a.code.startsWith(code)) : r;
 }
 function drawRows() {
@@ -260,8 +271,12 @@ function drawRows() {
   ul.replaceChildren(...show.map(i => {
     const li = el('li'), b = el('button'), nm = el('span', '', i.name);
     nm.dir = 'auto'; nm.title = i.name;
-    b.append(el('b', '', i.code), nm);
-    if (i.has) { nm.textContent = ''; nm.append(el('span', 'has', t.has), ' ', i.name); b.disabled = true; }
+    const line = el('span', 'line');
+    if (i.has) { line.append(el('span', 'has', t.has)); b.disabled = true; }
+    line.append(nm);
+    if (i.stock > 0) line.append(el('span', 'qty', t.qty(+i.stock.toFixed(2))));
+    if (!i.active) line.append(el('span', 'qty', t.off));
+    b.append(el('b', '', i.code), line);
     b.setAttribute('aria-pressed', target === i);
     b.onclick = () => setTarget(target === i ? null : i);
     li.append(b); return li;
@@ -269,12 +284,20 @@ function drawRows() {
   if (all.length > show.length) ul.append(el('li', 'note', t.more(all.length - show.length)));
   if (!all.length) ul.append(el('li', 'note', t.none));
 }
-function setTarget(i) { target = i; drawRows(); drawDrop(); }
+function setTarget(i) {
+  target = i; drawRows(); drawDrop();
+  $('look').hidden = !i; $('finds').replaceChildren();
+  if (!i) return;
+  $('words').value = i.name.replace(/["()]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const s = siteFor(i); if (s) showFinds([]);
+}
+
 function drawDrop() {
   $('drop').classList.toggle('target', !!target);
   $('dropTitle').textContent = target ? t.targetTitle(target.code) : t.dropTitle;
   $('dropText').textContent = target ? target.name + '\n' + t.targetText : t.dropText;
   $('dropText').style.whiteSpace = 'pre-line';
+  const n = siteLeft().length; $('fromSite').hidden = !!target || !n; $('fromSite').textContent = t.fromSite(n);
   $('pickFolder').hidden = !!target; $('untarget').hidden = !target;
 }
 function drawTop() {
@@ -282,10 +305,99 @@ function drawTop() {
   document.title = t.title;
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
   $('lang').textContent = t.lang; $('who').textContent = who ? t.who(who) : ''; $('q').placeholder = t.search; $('q').setAttribute('aria-label', t.search); $('q2').placeholder = t.search; $('q2').setAttribute('aria-label', t.search); $('ver').textContent = version ? t.ver(version) : '';
-  const on = items.filter(i => i.active);
+  const on = items;
   $('count').innerHTML = on.length ? t.count(on.filter(i => i.has).length, on.length) : '';
 }
 function draw() { drawTop(); drawRows(); drawDrop(); drawCards(); }
+
+/* ---------- pictures from the company website and from a search ---------- */
+// The website uses our item codes, but a few codes belong to another product there, so a person always checks.
+async function loadSite() {
+  if (!hasShop) return;
+  try { const o = JSON.parse(store.get('site') || '{}'); if (o.at > Date.now() - 86400000) { site = new Map(o.list); drawDrop(); return; } } catch { }
+  const m = new Map();
+  try {
+    for (let page = 1; page <= 40; page++) {
+      const list = await call('shop', { page });
+      if (!Array.isArray(list) || !list.length) break;
+      for (const p of list) {
+        const code = String(p.sku || '').trim().toUpperCase(), src = p.images && p.images[0] && p.images[0].src;
+        if (!code || !src || !byCode.has(code)) continue;
+        const d = el('textarea'); d.innerHTML = String(p.name).replace(/</g, '&lt;');
+        m.set(code, { name: d.value, price: p.prices ? Number(p.prices.price) / 10 ** (p.prices.currency_minor_unit || 0) : 0, pics: p.images.slice(0, 5).map(i => i.src) });
+      }
+    }
+  } catch { return; }                                       // no website, no problem: everything else still works
+  site = m; store.set('site', JSON.stringify({ at: Date.now(), list: [...m] })); drawDrop();
+}
+const siteFor = i => (byCode.get(i.code) || []).length === 1 ? site.get(i.code) : null;
+const siteLeft = () => items.filter(i => !i.has && siteFor(i) && !cards.some(c => c.item === i));
+const samePrice = (i, s) => i.price > 0 && s.price > 0 && Math.abs(i.price - s.price) <= 0.25 * Math.max(i.price, s.price);
+const toFile = async url => { const b = await call('fetch', { url }); return new File([b], decodeURIComponent(url.split(/[?#]/)[0].split('/').pop() || 'picture').slice(0, 120), { type: b.type }); };
+function addCard(item, file, more) {
+  dropCards(c => c.item !== item || c.done);
+  cards.push({ id: nextId++, file, url: URL.createObjectURL(file), item, sharedBy: 0, ...more });
+}
+let fetching = false;
+$('fromSite').onclick = async () => {
+  if (fetching || busy) return;
+  fetching = true; $('fromSite').disabled = true; $('fromSite').textContent = t.siteLoading; notice();
+  if (cards.length && cards.every(c => c.done)) dropCards(() => false);
+  let n = 0;
+  for (const i of siteLeft().slice(0, 20)) {
+    const s = siteFor(i);
+    try { addCard(i, await toFile(s.pics[0]), { site: s, check: !samePrice(i, s) }); n++; drawCards(); pump(); } catch (e) { if (e.code === 'closed') break; site.delete(i.code); }
+  }
+  fetching = false; $('fromSite').disabled = false; draw(); pump();
+  if (n) notice(t.siteAdded(n));
+};
+function showFinds(list, text) {
+  const s = target && siteFor(target), all = [...(s ? s.pics.map(u => ({ url: u, site: s })) : []), ...list];
+  $('finds').replaceChildren(...all.map(f => {
+    const b = el('button'), im = el('img'); b.type = 'button'; b.title = f.site ? f.site.name : f.title || ''; im.alt = b.title;
+    if (f.site) { b.append(el('span', 'tag', t.siteTag)); call('fetch', { url: f.url }).then(x => { im.onload = () => URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(x); }, () => b.remove()); }
+    else { im.src = f.thumb; im.referrerPolicy = 'no-referrer'; im.onerror = () => b.remove(); }
+    b.prepend(im); b.onclick = () => take(f, b); return b;
+  }), ...(text ? [el('p', '', text)] : []));
+}
+async function take(f, b) {
+  const i = target; if (!i || fetching) return;
+  fetching = true; b.disabled = true; b.style.opacity = .4;
+  try {
+    addCard(i, await toFile(f.url), f.site ? { site: f.site, check: !samePrice(i, f.site) } : {});
+    notice(); next(i);
+  } catch (e) { if (e.code === 'closed') gate(t.closedTitle, explain(e)); else { notice(explain(e)); b.remove(); } }
+  fetching = false; draw(); pump();
+}
+// the next item in the list that still needs a picture
+function next(from) {
+  const l = search($('q').value, true).filter(i => i === from || !cards.some(c => c.item === i)), k = l.indexOf(from), n = l[k + 1] || null;
+  setTarget(n);
+  if (n) { const b = $('rows').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' }); }
+}
+$('skip').onclick = () => { if (target) next(target); };
+$('look').onsubmit = async e => {
+  e.preventDefault();
+  const q = $('words').value.trim(), i = target; if (!q || !i) return;
+  if (!canSearch) { notice(t.err.no_search); return; }
+  $('find').disabled = true; showFinds([], t.finding);
+  try {
+    const j = await call('search', { q });
+    if (target !== i) return;
+    const l = (j.images || []).filter(x => x.imageUrl && x.thumbnailUrl).map(x => ({ url: x.imageUrl, thumb: x.thumbnailUrl, title: x.title }));
+    showFinds(l, l.length ? '' : t.noFinds);
+  } catch (e2) { showFinds([], explain(e2)); }
+  finally { $('find').disabled = false; }
+};
+
+/* ---------- who added what ---------- */
+async function drawWho() {
+  const goal = (text, a, b) => { const d = el('div', 'goal', text), p = el('progress'); p.max = b || 1; p.value = a; d.append(p); return d; };
+  const st = items.filter(i => i.stock > 0);
+  $('bars').replaceChildren(...(hasStock ? [goal(t.goalStock(st.filter(i => i.has).length, st.length), st.filter(i => i.has).length, st.length)] : []), goal(t.goalAll(items.filter(i => i.has).length, items.length), items.filter(i => i.has).length, items.length));
+  await loadPeople();
+  $('whoRows').replaceChildren(...people.map(p => { const r = el('tr'), n = el('td', '', p.name); n.dir = 'auto'; r.append(n, el('td', '', p.week), el('td', '', p.total)); return r; }));
+}
 
 /* ---------- questions ---------- */
 function ask(title, text, yes) {
@@ -295,8 +407,25 @@ function ask(title, text, yes) {
 }
 $('askYes').onclick = () => $('ask').close('yes');
 $('askNo').onclick = () => $('ask').close('');
-function askName() { $('name').value = who; $('nameBox').showModal(); }
-$('nameForm').onsubmit = e => { const v = $('name').value.trim(); if (!v) { e.preventDefault(); $('name').focus(); return; } who = v; store.set('who', v); drawTop(); };
+const plainName = p => p.replace(/ \([^()]*\)$/, '').trim();
+async function loadPeople() {
+  const m = new Map();
+  try { for (const [p, total, week] of (await call('people')).people) { const n = plainName(p), o = m.get(n) || { name: n, total: 0, week: 0 }; o.total += total; o.week += week; m.set(n, o); } } catch { }
+  people = [...m.values()].sort((a, b) => b.total - a.total);
+}
+function setWho(n) { who = n; store.set('who', n); $('nameBox').close(); drawTop(); }
+function askName() {
+  const last = store.get('who'), names = [...new Set([last, ...people.map(p => p.name)])].filter(n => n && !n.includes('\\'));
+  $('names').replaceChildren(...names.map(n => { const b = el('button', n === last ? 'last' : '', n); b.type = 'button'; b.dir = 'auto'; b.onclick = () => setWho(n); return b; }));
+  $('names').hidden = !names.length; $('newName').hidden = !names.length;
+  $('name').value = ''; $('nameBox').showModal();
+  (names.length ? $('names').firstChild : $('name')).focus();
+}
+$('nameForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('name').value.trim().replace(/\s+/g, ' ').replace(/[()\\]/g, ''); if (!v) { $('name').focus(); return; }
+  setWho((people.find(p => p.name.toLowerCase() === v.toLowerCase()) || { name: v }).name);
+};
 $('nameBox').oncancel = e => { if (!who) e.preventDefault(); };
 
 /* ---------- upload and remove ---------- */
@@ -347,7 +476,7 @@ async function takeOff(a, node, swap) {
     await call('remove', { item: i.id, who });
     i.has = false; added = added.filter(x => x !== a);
     dropCards(c => c.item !== i);                         // the old picture must not be offered again
-    if (swap) { tab(false); $('q').value = i.code; draw(); setTarget(i); } else { drawDone(); draw(); }
+    if (swap) { tab('add'); $('q').value = i.code; draw(); setTarget(i); } else { drawDone(); draw(); }
     pump();
   } catch (e) {
     for (const b of node.querySelectorAll('button')) b.disabled = false;
@@ -368,15 +497,15 @@ function drawDone() {
   }));
   if (list.length > shown) { const m = el('button', 'more', t.showMore(list.length - shown)); m.onclick = () => { shown += 60; drawDone(); }; tray.append(m); }
 }
-function tab(done) {
-  $('viewAdd').hidden = done; $('viewDone').hidden = !done;
-  $('tabAdd').setAttribute('aria-selected', !done); $('tabDone').setAttribute('aria-selected', done);
-  if (done) { shown = 60; $('q2').value = ''; loadDone(); }
+function tab(name) {
+  for (const [v, b] of [['Add', 'add'], ['Done', 'done'], ['Who', 'who']]) { $('view' + v).hidden = b !== name; $('tab' + v).setAttribute('aria-selected', b === name); }
+  if (name === 'done') { shown = 60; $('q2').value = ''; loadDone(); }
+  if (name === 'who') drawWho();
 }
 
 /* ---------- wiring ---------- */
-$('tabAdd').onclick = () => tab(false); $('tabDone').onclick = () => tab(true);
-$('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; t = T[lang]; store.set('lang', lang); notice(); draw(); if (!$('viewDone').hidden) drawDone(); };
+$('tabAdd').onclick = () => tab('add'); $('tabDone').onclick = () => tab('done'); $('tabWho').onclick = () => tab('who');
+$('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; t = T[lang]; store.set('lang', lang); notice(); draw(); if (!$('viewDone').hidden) drawDone(); if (!$('viewWho').hidden) drawWho(); if (target) setTarget(target); };
 $('q2').oninput = () => { shown = 60; drawDone(); };
 addEventListener('focus', refresh);
 $('who').onclick = askName; $('help').onclick = () => $('helpBox').showModal(); $('repo').onclick = () => call('repo').catch(() => { }); $('helpClose').onclick = () => $('helpBox').close();
@@ -390,7 +519,7 @@ addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add(
 addEventListener('drop', async e => {
   e.preventDefault(); $('drop').classList.remove('over');
   if (busy || !$('gate').hidden) return;
-  tab(false);
+  tab('add');
   const roots = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean), plain = [...e.dataTransfer.files];
   if (!roots.some(r => r.isDirectory)) { addFiles(plain); return; }
   const out = [];
@@ -404,7 +533,7 @@ addEventListener('drop', async e => {
 addEventListener('paste', e => {
   const f = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'));
   if (!f.length || busy || !$('gate').hidden || document.querySelector('dialog[open]')) return;
-  e.preventDefault(); tab(false); addFiles(f.slice(0, 1), true);
+  e.preventDefault(); tab('add'); addFiles(f.slice(0, 1), true);
 });
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
 addEventListener('pagehide', () => { fetch('/api/bye', { method: 'POST', headers: { 'X-Token': token }, keepalive: true }).catch(() => { }); });

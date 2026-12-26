@@ -1,7 +1,11 @@
 # Owner only: checks the program for secrets, packs it and signs it.
 #
 # The private key is made on the first run and stays on this computer, encrypted for this
-# Windows user. It is never written into the project folder. Nothing is uploaded by this file.
+# Windows user. It is never written into the project folder.
+#
+# With -Publish (PUBLISH.bat) it also sends the signed files to GitHub. The Releases page and
+# every installed copy follow from that by themselves.
+param([switch]$Publish)
 $ErrorActionPreference = 'Stop'
 $Repo = Split-Path -Parent $PSScriptRoot
 $App = Join-Path $Repo 'app'
@@ -79,6 +83,17 @@ try {
     Write-Host ''
     Write-Host "  Item Pictures $v"
     Write-Host ''
+    if ($Publish) {
+        $old = ''
+        try { $old = [string]([IO.File]::ReadAllText((Join-Path $Release 'latest.json')) | ConvertFrom-Json).version } catch { }
+        if ($old -and [version]$v -le [version]$old) { Write-Host "  Version $old is already published. Nothing new to do."; exit 0 }
+        if (& git -C $Repo status --porcelain) { throw 'files in this folder were changed by hand' }
+        Write-Host "  Published now: $old.  New: $v.  What changed:"
+        & git -C $Repo log --no-merges --format='    - %s' '-15' HEAD -- app setup tools | Out-Host
+        Write-Host ''
+        if ((Read-Host '  Publish this to everyone? Type YES') -ne 'YES') { Write-Host '  Cancelled.'; exit 0 }
+        Write-Host ''
+    }
     Write-Host '  Looking for EasyStore''s real login in the files:'
     Assert-NoSecrets
     Write-Host ''
@@ -100,8 +115,18 @@ try {
     $out = [IO.File]::Create((Join-Path $Release $setup))
     try { foreach ($part in @($stub, $body, [BitConverter]::GetBytes([long]$body.Length), [Text.Encoding]::ASCII.GetBytes('ITEMPICTURES-ZIP'))) { $out.Write($part, 0, $part.Length) } } finally { $out.Dispose() }
     Write-Host ''
-    Write-Host "  SIGNED OK. Version $v is ready. Nothing was uploaded."
-    Write-Host '  Tell Claude it is signed.'
+    if (-not $Publish) {
+        Write-Host "  SIGNED OK. Version $v is ready. Nothing was uploaded."
+        Write-Host '  Tell Claude it is signed.'
+        exit 0
+    }
+    & git -C $Repo add --all release
+    & git -C $Repo -c user.name=morsyfadl -c user.email=35445029+morsyfadl@users.noreply.github.com commit --quiet -m "Release $v"
+    if ($LASTEXITCODE -ne 0) { throw 'git could not save the release' }
+    & git -C $Repo push --quiet origin main
+    if ($LASTEXITCODE -ne 0) { throw 'signed, but GitHub refused the upload. Run this again; if it repeats, tell Claude.' }
+    Write-Host "  PUBLISHED $v. Installed copies update the next time they are opened."
+    Write-Host '  The Releases page follows in about a minute.'
 } catch {
     Write-Host ''
     Write-Host ('  STOPPED: ' + $_.Exception.Message)

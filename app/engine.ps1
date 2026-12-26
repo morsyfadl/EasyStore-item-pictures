@@ -15,6 +15,19 @@ $Sql = @{
             "CASE WHEN ISNULL(DATALENGTH(Picture), 0) > 0 THEN 1 ELSE 0 END AS HasPic " +
             "FROM dbo.Items WHERE LTRIM(RTRIM(ISNULL(Barcode, ''))) <> '' ORDER BY Barcode"
 
+    # the same list with stock in all warehouses and the selling price, when this user may read them
+    items_full = "SELECT i.ID, UPPER(LTRIM(RTRIM(i.Barcode))) AS Code, LTRIM(RTRIM(ISNULL(i.Name, ''))) AS Name, ISNULL(i.Active, 1) AS Active, " +
+            "CASE WHEN ISNULL(DATALENGTH(i.Picture), 0) > 0 THEN 1 ELSE 0 END AS HasPic, ISNULL(q.Qty, 0) AS Stock, ISNULL(i.Price, 0) AS Price " +
+            "FROM dbo.Items i LEFT JOIN (SELECT ItemID, SUM(Quantity) AS Qty FROM dbo.Store GROUP BY ItemID) q ON q.ItemID = i.ID " +
+            "WHERE LTRIM(RTRIM(ISNULL(i.Barcode, ''))) <> '' ORDER BY i.Barcode"
+    can_stock  = "SELECT CASE WHEN HAS_PERMS_BY_NAME('dbo.Store', 'OBJECT', 'SELECT', 'Quantity', 'COLUMN') = 1 AND HAS_PERMS_BY_NAME('dbo.Items', 'OBJECT', 'SELECT', 'Price', 'COLUMN') = 1 THEN 1 ELSE 0 END"
+    can_settings = "SELECT CASE WHEN HAS_PERMS_BY_NAME('dbo.ItemPictureSettings', 'OBJECT', 'SELECT') = 1 THEN 1 ELSE 0 END"
+    setting = "SELECT Value FROM dbo.ItemPictureSettings WHERE Name = @name"
+
+    # who added how many of the pictures that are there now
+    people = "SELECT l.PcUser, COUNT(*) AS Total, SUM(CASE WHEN l.ServerTime > DATEADD(day, -7, GETDATE()) THEN 1 ELSE 0 END) AS Week FROM dbo.ItemPictureLog l " +
+             "WHERE l.Action = 'add' AND NOT EXISTS (SELECT 1 FROM dbo.ItemPictureLog u WHERE u.Action = 'undo' AND u.ItemID = l.ItemID AND u.ID > l.ID) GROUP BY l.PcUser"
+
     picture = "SELECT Picture FROM dbo.Items WHERE ID = @id"
 
     # what this user could change apart from the picture and the log: must be 0
@@ -118,6 +131,15 @@ function Get-Db {
     return $cn
 }
 function Close-Db { if ($script:Db) { try { $script:Db.Dispose() } catch { } }; $script:Db = $null }
+
+# image_search_key and shop_url: kept in the database, never in these files
+function Get-Setting([string]$name) {
+    $cn = Get-Db
+    if ([int](Read-Value $cn 'can_settings' $null $null) -ne 1) { return '' }
+    $v = Read-Value $cn 'setting' @{ '@name' = $name } $null
+    if ($v -is [string]) { return $v.Trim() }
+    return ''
+}
 
 # --- pictures ------------------------------------------------------------------------
 function Get-Sha([byte[]]$b) {

@@ -1,8 +1,12 @@
 name: Publish release
 
-# Puts the version in release/ on the Releases page. Runs only when the owner presses "Run workflow".
+# Puts the version in release/ on the Releases page, when the owner publishes a signed version
+# (PUBLISH.bat on the owner's computer) or presses "Run workflow".
 # It builds and signs nothing: it publishes the owner's signed files, and only if everything matches.
 on:
+  push:
+    branches: [main]
+    paths: [release/latest.json]
   workflow_dispatch:
 
 permissions:

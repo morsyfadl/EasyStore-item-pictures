@@ -32,7 +32,7 @@ function Show-Box([string]$text) {
     try { [void](New-Object -ComObject WScript.Shell).Popup($text, 0, 'Item Pictures', 48) } catch { Write-Host $text }
 }
 
-try { . (Join-Path $App 'engine.ps1') }
+try { . (Join-Path $App 'engine.ps1'); . (Join-Path $App 'web.ps1') }
 catch { Show-Box ('Item Pictures could not start: ' + $_.Exception.Message); exit 1 }
 
 $LogDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'ItemPictures'
@@ -99,7 +99,7 @@ function Send($res, [int]$status, [string]$type, [byte[]]$body) {
     $res.Headers['Cache-Control'] = 'no-store'
     $res.Headers['X-Content-Type-Options'] = 'nosniff'
     $res.Headers['Referrer-Policy'] = 'no-referrer'
-    $res.Headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    $res.Headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://*.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     $res.ContentLength64 = $body.Length
     if ($body.Length) { $res.OutputStream.Write($body, 0, $body.Length) }
     $res.Close()
@@ -150,12 +150,19 @@ function Invoke-Api([string]$name, $req, $res) {
     $q = Read-Query $req.RawUrl
     switch ($name) {
         'items' {
-            $t = Read-Table (Get-Db) 'items' $null
+            $cn = Get-Db
+            $full = [int](Read-Value $cn 'can_stock' $null $null) -eq 1
+            $search = 'false'; if (Get-Setting 'image_search_key') { $search = 'true' }
+            $shop = 'false'; if (Get-Setting 'shop_url') { $shop = 'true' }
+            $t = Read-Table $cn $(if ($full) { 'items_full' } else { 'items' }) $null
+            $inv = [Globalization.CultureInfo]::InvariantCulture
             $b = New-Object Text.StringBuilder
-            [void]$b.Append('{"version":').Append((ConvertTo-JsonText $Version)).Append(',"items":[')
+            [void]$b.Append('{"version":').Append((ConvertTo-JsonText $Version)).Append(',"stock":').Append($(if ($full) { 'true' } else { 'false' })).Append(',"search":').Append($search).Append(',"shop":').Append($shop).Append(',"items":[')
             $sep = ''
             foreach ($r in $t.Rows) {
-                [void]$b.Append($sep).Append('[').Append([int]$r['ID']).Append(',').Append((ConvertTo-JsonText ([string]$r['Code']))).Append(',').Append((ConvertTo-JsonText ([string]$r['Name']))).Append(',').Append([int]$r['Active']).Append(',').Append([int]$r['HasPic']).Append(']')
+                [void]$b.Append($sep).Append('[').Append([int]$r['ID']).Append(',').Append((ConvertTo-JsonText ([string]$r['Code']))).Append(',').Append((ConvertTo-JsonText ([string]$r['Name']))).Append(',').Append([int]$r['Active']).Append(',').Append([int]$r['HasPic'])
+                if ($full) { [void]$b.Append(',').Append(([double]$r['Stock']).ToString($inv)).Append(',').Append(([double]$r['Price']).ToString($inv)) }
+                [void]$b.Append(']')
                 $sep = ','
             }
             [void]$b.Append(']}')
@@ -183,6 +190,14 @@ function Invoke-Api([string]$name, $req, $res) {
             Write-Log ('UNDO  item {0}  {1}  by {2}' -f $q['item'], $code, $q['who'])
             Send-Json $res '{"ok":true}'
         }
+        'people' {
+            $t = Read-Table (Get-Db) 'people' $null
+            $rows = @(foreach ($r in $t.Rows) { '[{0},{1},{2}]' -f (ConvertTo-JsonText ([string]$r['PcUser'])), [int]$r['Total'], [int]$r['Week'] })
+            Send-Json $res ('{"people":[' + ($rows -join ',') + ']}')
+        }
+        'shop'   { Send $res 200 'application/json; charset=utf-8' (Get-ShopPage ([int]$q['page'])) }
+        'search' { Send $res 200 'application/json; charset=utf-8' (Find-WebPictures ([string]$q['q'])) }
+        'fetch'  { $w = Get-WebPicture ([string]$q['url']); Send $res 200 $w.type $w.bytes }
         'repo' { Start-Process 'https://github.com/morsyfadl/EasyStore-item-pictures'; Send-Json $res '{"ok":true}' }   # this one address only
         'ping' { Send-Json $res '{"ok":true}' }
         'bye'  { $script:Bye = Get-Date; Send-Json $res '{"ok":true}' }

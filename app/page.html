@@ -84,6 +84,32 @@ main{min-height:0;display:grid;grid-template-columns:330px 1fr}
 .pick li button{width:100%;border:0;border-bottom:1px solid #E4E5E9;border-radius:0;text-align:start;padding:7px 10px;line-height:1.35}
 .pick li button:hover,.pick li button:focus{background:#F3F4F6}
 .card.open{content-visibility:visible;z-index:4}
+.rows .qty{color:var(--muted);font-size:13px;margin-inline-start:auto;flex:none;padding-inline-start:4px}
+.rows .line .has{flex:none}
+.rows button[aria-pressed=true] .qty{color:#C9CBD1}
+.rows .line{display:flex;gap:4px;align-items:baseline}
+button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.look{margin:12px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.finds{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:38vh;overflow:auto}
+.finds:empty{display:none}
+.finds button{padding:4px;height:118px;display:grid;place-items:center;overflow:hidden;position:relative}
+.finds button:hover{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.finds img{max-width:100%;max-height:108px}
+.finds .tag{position:absolute;inset-inline:0;bottom:0;background:var(--ink);color:#fff;font-size:12px;padding:1px 4px}
+.finds p{grid-column:1/-1;margin:4px 0;color:var(--muted)}
+.card .site{font-size:13px;color:var(--muted);line-height:1.35;border-inline-start:3px solid var(--line);padding-inline-start:8px;margin:4px 0}
+.card.fix .same{margin-top:8px;border-color:var(--alert)}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.names button{font-weight:700;padding:9px 18px}
+.names button.last{background:var(--ink);border-color:var(--ink);color:#fff}
+#newName{display:block;margin-bottom:6px;color:var(--muted)}
+.who-view{padding:24px 28px}
+.who-view h2{margin:0 0 14px;font-size:20px}
+.who-view table{border-collapse:collapse;background:var(--paper);min-width:min(560px,100%);border:1px solid var(--line)}
+.who-view th,.who-view td{text-align:start;padding:10px 16px;border-bottom:1px solid #E4E5E9;font-variant-numeric:tabular-nums}
+.who-view th{color:var(--muted);font-weight:400}
+.goal{max-width:560px;margin-bottom:18px}
+.goal progress{width:100%;display:block;margin-top:4px}
 .bar{background:var(--paper);border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .bar .sum{flex:1}
 progress{width:220px;height:12px;accent-color:var(--ok)}
@@ -115,6 +141,7 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
   <div class="tabs" role="tablist">
     <button role="tab" id="tabAdd" aria-selected="true" data-t="tabAdd"></button>
     <button role="tab" id="tabDone" aria-selected="false" data-t="tabDone"></button>
+    <button role="tab" id="tabWho" aria-selected="false" data-t="tabWho"></button>
   </div>
   <div class="space"></div>
   <div class="count" id="count"></div>
@@ -137,12 +164,16 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
       <div class="do">
         <button id="pickFiles" data-t="pickFiles"></button>
         <button id="pickFolder" data-t="pickFolder"></button>
+        <button id="fromSite" hidden></button>
         <button id="untarget" data-t="untarget" hidden></button>
       </div>
       <input type="file" id="files" accept="image/*" multiple hidden>
       <input type="file" id="folder" webkitdirectory hidden>
     </div>
-    <div><div class="alert" id="alert" role="alert" hidden><p id="alertText"></p><button id="alertClose" data-t="ok"></button></div></div>
+    <div><form class="look" id="look" hidden>
+        <input type="search" id="words" autocomplete="off" dir="auto"><button class="dark" id="find" data-t="find"></button><button type="button" id="skip" data-t="skip"></button>
+        <div class="finds" id="finds"></div>
+      </form><div class="alert" id="alert" role="alert" hidden><p id="alertText"></p><button id="alertClose" data-t="ok"></button></div></div>
     <div class="tray" id="tray"></div>
     <div class="bar" id="bar" hidden>
       <div class="sum" id="sum" aria-live="polite"></div>
@@ -160,8 +191,12 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
   </div>
 </main>
 
+<main id="viewWho" hidden>
+  <div class="done-view who-view"><h2 data-t="whoTitle"></h2><div id="bars"></div><table><thead><tr><th data-t="whoName"></th><th data-t="whoWeek"></th><th data-t="whoAll"></th></tr></thead><tbody id="whoRows"></tbody></table></div>
+</main>
+
 <dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
-<dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="main" data-t="save"></button></div></form></dialog>
+<dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><div class="names" id="names"></div><label for="name" id="newName" data-t="newName"></label><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="main" data-t="save"></button></div></form></dialog>
 <dialog id="helpBox"><h2 data-t="helpTitle"></h2><p data-t="helpText"></p><p id="ver" style="margin:0"></p><button class="text" id="repo" data-t="repo" style="padding-inline:0"></button><div class="do"><button class="main" id="helpClose" data-t="ok"></button></div></dialog>
 <div id="gate"><div><h2 id="gateTitle"></h2><p id="gateText"></p><button class="main" id="gateRetry" data-t="retry" hidden></button></div></div>
 <script src="/app.js"></script>
