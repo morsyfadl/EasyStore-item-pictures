@@ -1,0 +1,409 @@
+'use strict';
+/* Item Pictures - the window. It prepares pictures here and asks server.ps1 to save them. */
+const pics = n => n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n % 100 >= 3 && n % 100 <= 10 ? `${n} صور` : `${n} صورة`;
+const T = {
+  ar: {
+    title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', help: 'مساعدة', lang: 'English',
+    count: (a, b) => `<b>${a}</b> من ${b} صنف ليهم صورة`, who: n => `الاسم: ${n}`,
+    search: 'ابحث بالكود أو الاسم', onlyMissing: 'اللي من غير صورة بس',
+    more: n => `و${n} صنف تاني. اكتب في البحث عشان تلاقيهم.`, none: 'مفيش صنف بالاسم أو الكود ده.', has: 'له صورة',
+    dropTitle: 'اسحب الصور هنا', dropText: 'لو اسم الصورة هو كود الصنف (زي E066.jpg) هتتعرف لوحدها.',
+    targetTitle: c => `ضيف صورة للصنف ${c}`, targetText: 'الصق صورة منسوخة (Ctrl+V)، أو اسحبها هنا، أو اختارها من الجهاز.',
+    pickFiles: 'اختار صور', pickFolder: 'اختار فولدر', untarget: 'إلغاء اختيار الصنف',
+    e1: 'سمّي كل صورة بكود الصنف واسحبهم كلهم هنا مرة واحدة.', e2: 'أو اختار صنف من القايمة، وانسخ صورته من أي مكان والصقها بـ Ctrl+V.', e3: 'راجع إن كل صورة فوق الاسم الصح، وبعدها دوس رفع.', eHead: 'إزاي تضيف صور',
+    working: 'بتتجهز…', ready: 'جاهزة للرفع', done: 'اترفعت', sending: 'بتترفع…',
+    noItem: 'اختار الصنف', noItemHint: 'الكود أو الاسم', shared: n => n === 2 ? 'الكود ده على صنفين، اختار الصح' : `الكود ده على ${n} أصناف، اختار الصح`, dup: 'فيه صورتين لنفس الصنف، شيل واحدة', hasPic: 'الصنف له صورة، مش هتترفع', broken: 'الصورة مش بتفتح، احفظها JPG وجرب تاني', failed: 'ماترفعتش، جرب تاني',
+    pasted: 'صورة منسوخة', remove: 'شيل', clear: 'فضّي القايمة', send: n => n ? `رفع ${pics(n)}` : 'رفع',
+    sum: (r, f, s, d) => [r && `${r} جاهزة`, f && `${f} محتاجة تتصلح`, s && `${s} لها صورة قبل كده`, d && `${d} اترفعت`].filter(Boolean).join('، '),
+    askTitle: n => `ترفع ${pics(n)} على Easy Store؟`, askText: 'راجعت إن كل صورة مطابقة لاسم الصنف؟', askYes: 'رفع', back: 'رجوع',
+    sent: n => `تم رفع ${pics(n)}. لو الصنف مفتوح في Easy Store، اقفله وافتحه تاني عشان الصورة تظهر.`,
+    noFiles: 'مفيش صور في اللي اخترته. لو بتسحب صورة من موقع، انسخها والصقها هنا.',
+    doneTop: 'كل الصور اللي اتضافت بالبرنامج ده، من أي جهاز. لو صورة غلط، بدّلها أو شيلها.', showMore: n => `اعرض كمان (${n})`, swap: 'بدّلها', swapTitle: c => `تبدّل صورة ${c}؟`, swapText: 'الصورة القديمة هتتشال دلوقتي، وبعدها ضيف الجديدة.', ver: v => `نسخة ${v}`, doneNone: 'لسه مفيش صور اتضافت.', takeOff: 'شيلها',
+    offTitle: c => `تشيل صورة ${c}؟`, offText: 'الصنف نفسه مش هيتغير، الصورة بس اللي هتتشال.', offYes: 'شيل الصورة', by: n => `ضافها ${n}`, ago: s => s < 3600 ? `من ${Math.max(1, Math.round(s / 60))} دقيقة` : s < 86400 ? `من ${Math.round(s / 3600)} ساعة` : `من ${Math.round(s / 86400)} يوم`,
+    nameTitle: 'اسمك إيه؟', nameText: 'بيتسجل مع كل صورة عشان نعرف مين ضافها.', save: 'حفظ', ok: 'تمام', retry: 'جرب تاني',
+    helpTitle: 'مساعدة', helpText: 'البرنامج بيضيف صور للأصناف بس. مايقدرش يغير اسم أو سعر أو كمية.\n\nالصنف اللي له صورة مش بيتلمس.\n\nأي نوع صورة ينفع: JPG و PNG و WEBP وغيرهم. البرنامج بيصغرها لوحده، والملف الأصلي عندك مابيتغيرش.\n\nقبل الرفع، اقفل الصنف لو مفتوح في Easy Store.\n\nأي مشكلة مش واضحة، كلم فضل.',
+    loading: 'بيفتح Easy Store…', loadingText: 'ثواني.', gateTitle: 'مش قادر يكمل', closedTitle: 'البرنامج اتقفل', 
+    err: { no_easystore: 'برنامج Easy Store مش متسطب على الجهاز ده.\nافتح البرنامج ده من جهاز عليه Easy Store.', no_server: 'مش قادر يوصل لـ Easy Store.\nاتأكد من النت وجرب تاني.', no_setup: 'البرنامج مش متفعل على Easy Store.\nكلم فضل.', too_many_rights: 'الصلاحيات مش مظبوطة، فالبرنامج وقف للأمان.\nكلم فضل.', has_picture: 'الصنف ده بقى له صورة، أو كوده اتغير.', bad_picture: 'الصورة دي مش مقبولة. جرب صورة تانية.', not_saved: 'الصورة ماتحفظتش. جرب تاني.', not_ours: 'الصورة دي اتغيرت من Easy Store، فمش هينفع تتشال من هنا.', no_name: 'اكتب اسمك الأول.', closed: 'اقفل الشباك ده وافتح Item Pictures من جديد.', other: 'حصلت مشكلة. جرب تاني، ولو اتكررت كلم فضل.' }
+  },
+  en: {
+    title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', help: 'Help', lang: 'عربي',
+    count: (a, b) => `<b>${a}</b> of ${b} items have a picture`, who: n => `Name: ${n}`,
+    search: 'Search by code or name', onlyMissing: 'Only items without a picture',
+    more: n => `${n} more. Type in the search to find them.`, none: 'No item with that code or name.', has: 'has picture',
+    dropTitle: 'Drop pictures here', dropText: 'A picture named with the item code (like E066.jpg) is matched for you.',
+    targetTitle: c => `Add a picture for ${c}`, targetText: 'Paste a copied picture (Ctrl+V), drop it here, or choose it from this computer.',
+    pickFiles: 'Choose pictures', pickFolder: 'Choose a folder', untarget: 'Deselect item',
+    e1: 'Name each picture with its item code and drop them all here at once.', e2: 'Or choose an item from the list, copy its picture from anywhere and paste it with Ctrl+V.', e3: 'Check that each picture sits above the right name, then press Upload.', eHead: 'How to add pictures',
+    working: 'Preparing…', ready: 'Ready to upload', done: 'Uploaded', sending: 'Uploading…',
+    noItem: 'Choose the item', noItemHint: 'Code or name', shared: n => `${n} items share this code, choose the right one`, dup: 'Two pictures for the same item, remove one', hasPic: 'Already has a picture, will not upload', broken: 'Cannot open this picture, save it as JPG and try again', failed: 'Not uploaded, try again',
+    pasted: 'Pasted picture', remove: 'Remove', clear: 'Clear list', send: n => n ? `Upload ${n} picture${n > 1 ? 's' : ''}` : 'Upload',
+    sum: (r, f, s, d) => [r && `${r} ready`, f && `${f} to fix`, s && `${s} already have a picture`, d && `${d} uploaded`].filter(Boolean).join(', '),
+    askTitle: n => `Upload ${n} picture${n > 1 ? 's' : ''} to Easy Store?`, askText: 'Have you checked that each picture matches its item name?', askYes: 'Upload', back: 'Go back',
+    sent: n => `${n} picture${n > 1 ? 's' : ''} uploaded. If an item is open in Easy Store, close and reopen it to see the picture.`,
+    noFiles: 'No pictures in what you chose. To use a picture from a website, copy it and paste it here.',
+    doneTop: 'Every picture added with this tool, from any computer. If one is wrong, replace or remove it.', showMore: n => `Show more (${n})`, swap: 'Replace', swapTitle: c => `Replace the picture of ${c}?`, swapText: 'The old picture is removed now, then you add the new one.', ver: v => `Version ${v}`, doneNone: 'No pictures added yet.', takeOff: 'Remove',
+    offTitle: c => `Remove the picture of ${c}?`, offText: 'The item itself does not change, only its picture is removed.', offYes: 'Remove picture', by: n => `Added by ${n}`, ago: s => s < 3600 ? `${Math.max(1, Math.round(s / 60))} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`,
+    nameTitle: 'What is your name?', nameText: 'It is saved with each picture so we know who added it.', save: 'Save', ok: 'OK', retry: 'Try again',
+    helpTitle: 'Help', helpText: 'This tool only adds item pictures. It cannot change a name, price or quantity.\n\nItems that already have a picture are never touched.\n\nAny picture type works: JPG, PNG, WEBP and others. The tool makes it smaller by itself; your original file does not change.\n\nBefore uploading, close the item if it is open in Easy Store.\n\nFor anything unclear, ask Fadl.',
+    loading: 'Opening Easy Store…', loadingText: 'A few seconds.', gateTitle: 'Cannot continue', closedTitle: 'The tool has closed',
+    err: { no_easystore: 'Easy Store is not installed on this computer.\nUse a computer that has Easy Store.', no_server: 'Cannot reach Easy Store.\nCheck the internet and try again.', no_setup: 'This tool is not enabled on Easy Store.\nAsk Fadl.', too_many_rights: 'The permissions are not right, so the tool stopped to be safe.\nAsk Fadl.', has_picture: 'This item now has a picture, or its code changed.', bad_picture: 'This picture is not accepted. Try another one.', not_saved: 'The picture was not saved. Try again.', not_ours: 'This picture was changed in Easy Store, so it cannot be removed here.', no_name: 'Enter your name first.', closed: 'Close this window and open Item Pictures again.', other: 'Something went wrong. Try again, and if it repeats ask Fadl.' }
+  }
+};
+const MAX_SIDE = 800, QUALITY = 0.85, KEEP_BYTES = 300000;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const store = { get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { } } };
+
+const token = location.hash.slice(1) || sessionStorage.getItem('t') || '';
+try { sessionStorage.setItem('t', token); } catch { }
+history.replaceState(null, '', '/');
+
+let lang = store.get('lang') === 'en' ? 'en' : 'ar', t = T[lang], who = store.get('who');
+let items = [], byId = new Map(), byCode = new Map();
+let version = '', loadedAt = 0;
+let cards = [], nextId = 1, target = null, busy = false;
+
+/* ---------- talking to server.ps1 ---------- */
+class Problem extends Error { constructor(code) { super(code); this.code = code; } }
+async function call(name, params, body, opts) {
+  const qs = params ? '?' + Object.entries(params).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&') : '';
+  let r;
+  try { r = await fetch('/api/' + name + qs, { method: 'POST', headers: { 'X-Token': token }, body, ...opts }); } catch { throw new Problem('closed'); }
+  if (r.status === 403 || r.status === 404) throw new Problem('closed');
+  if (r.headers.get('content-type').startsWith('image/')) return r.blob();
+  const j = await r.json();
+  if (j.error) throw new Problem(j.error);
+  return j;
+}
+const explain = e => t.err[e.code] || t.err.other;
+const FATAL = ['closed', 'no_easystore', 'no_server', 'no_setup', 'too_many_rights'];
+
+function gate(title, text, retry) {
+  $('gate').hidden = !title;
+  $('gateTitle').textContent = title || ''; $('gateText').textContent = text || ''; $('gateRetry').hidden = !retry;
+}
+function notice(text, good) { $('alert').hidden = !text; $('alert').classList.toggle('good', !!good); $('alertText').textContent = text || ''; }
+
+function takeItems(j) {
+  const old = byId;
+  version = j.version; loadedAt = Date.now();
+  items = j.items.map(([id, code, name, active, has]) => Object.assign(old.get(id) || {}, { id, code, name, active: !!active, has: !!has, key: (code + ' ' + name).toLowerCase() }));
+  byId = new Map(items.map(i => [i.id, i]));
+  byCode = new Map();
+  for (const i of items) byCode.set(i.code, [...(byCode.get(i.code) || []), i]);
+}
+async function load() {
+  gate(t.loading, t.loadingText);
+  try {
+    takeItems(await call('items'));
+    gate();
+    draw();
+    if (!who) askName();
+  } catch (e) { gate(e.code === 'closed' ? t.closedTitle : t.gateTitle, explain(e), e.code !== 'closed'); }
+}
+// someone else may have added pictures meanwhile: refresh quietly when coming back to the window
+async function refresh() {
+  if (busy || !loadedAt || Date.now() - loadedAt < 180000) return;
+  loadedAt = Date.now();
+  try { const j = await call('items'); if (!busy) { takeItems(j); draw(); pump(); } } catch { }
+}
+
+/* ---------- preparing a picture ---------- */
+// A JPEG that is already small enough, upright and plain is used exactly as it is: no second compression.
+function plainJpeg(b) {
+  if (b.length > KEEP_BYTES || b[0] !== 0xFF || b[1] !== 0xD8) return null;
+  let i = 2;
+  while (i + 9 < b.length && b[i] === 0xFF) {
+    const m = b[i + 1], len = b[i + 2] * 256 + b[i + 3];
+    if (m === 0xFF) { i++; continue; }
+    if (m === 0xE1 || m === 0xE2) return null;            // camera data (rotation, place) or a colour profile
+    if (m >= 0xC0 && m <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(m)) {
+      const h = b[i + 5] * 256 + b[i + 6], w = b[i + 7] * 256 + b[i + 8], parts = b[i + 9];
+      return w && h && w <= MAX_SIDE && h <= MAX_SIDE && (parts === 1 || parts === 3) ? { w, h } : null;
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+async function prepare(file) {
+  if (plainJpeg(new Uint8Array(await file.arrayBuffer()))) {
+    const bmp = await createImageBitmap(file); bmp.close();   // make sure it really opens
+    return file.slice(0, file.size, 'image/jpeg');
+  }
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+  const g = c.getContext('2d', { alpha: false });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close();
+  const out = await new Promise(r => c.toBlob(r, 'image/jpeg', QUALITY));
+  if (!out) throw new Error('no picture');
+  return out;
+}
+let preparing = 0;
+async function pump() {
+  while (preparing < 3) {
+    // pictures that will not be uploaded are never prepared
+    const c = cards.find(c => !c.blob && !c.broken && !c.working && c.item && !c.item.has && !c.done);
+    if (!c) return;
+    preparing++; c.working = true;
+    prepare(c.file).then(b => { c.blob = b; }, () => { c.broken = true; })
+      .finally(() => { c.working = false; preparing--; drawCards(); pump(); });
+  }
+}
+
+/* ---------- the list of pictures ---------- */
+const PIC = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|tiff?|hei[cf])$/i;
+function matchName(name) {
+  let base = name.replace(/\.[^.]+$/, '').trim().toUpperCase();
+  let hit = byCode.get(base);
+  if (!hit) hit = byCode.get(base.replace(/(\s*\(\d+\)|\s*-\s*COPY)+$/, '').trim());   // "E066 (1)", "E066 - Copy"
+  return hit || null;
+}
+function addFiles(list, pasted) {
+  const files = [...list].filter(f => f.type.startsWith('image/') || PIC.test(f.name));
+  if (!files.length) { notice(t.noFiles); return; }
+  notice();
+  if (cards.length && cards.every(c => c.done)) dropCards(() => false);
+  const only = target && files.length === 1 ? target : null;
+  if (only) dropCards(c => c.item !== only || c.done);    // the newest choice for an item wins
+  for (const f of files) {
+    const hit = only ? [only] : pasted ? null : matchName(f.name);
+    cards.push({ id: nextId++, file: f, pasted, url: URL.createObjectURL(f), item: hit && hit.length === 1 ? hit[0] : null, sharedBy: hit && hit.length > 1 ? hit.length : 0 });
+  }
+  if (only) setTarget(null);
+  draw(); pump();
+}
+function dropCards(keep) { cards = cards.filter(c => { if (keep(c)) return true; URL.revokeObjectURL(c.url); return false; }); }
+function stateOf(c) {
+  if (c.done) return ['done', t.done];
+  if (c.sending) return ['', t.sending];
+  if (c.sharedBy) return ['fix', t.shared(c.sharedBy)];
+  if (!c.item) return ['fix', t.noItem];
+  if (c.item.has) return ['skip', t.hasPic];
+  if (c.broken) return ['fix', t.broken];
+  if (cards.some(o => o !== c && !o.done && o.item === c.item)) return ['fix', t.dup];
+  if (!c.blob) return ['', t.working];
+  if (c.problem) return ['ready', t.failed];
+  return ['ready', t.ready];
+}
+const readyCards = () => cards.filter(c => !c.done && !c.sending && stateOf(c)[0] === 'ready');
+
+function picker(c) {
+  const box = el('div', 'pick'), inp = el('input'), ul = el('ul');
+  inp.type = 'text'; inp.placeholder = t.noItemHint; inp.setAttribute('aria-label', t.noItem); ul.hidden = true;
+  const choose = i => { c.item = i; c.sharedBy = 0; draw(); pump(); };
+  inp.oninput = () => {
+    const found = search(inp.value, false).slice(0, 8);
+    ul.replaceChildren(...found.map(i => { const li = el('li'), b = el('button', '', `${i.code}  ${i.name}`); b.dir = 'auto'; b.onclick = () => choose(i); li.append(b); return li; }));
+    ul.hidden = !found.length; c.node.classList.toggle('open', !!found.length);
+  };
+  inp.onkeydown = e => {
+    if (e.key !== 'Enter') return;
+    const exact = byCode.get(inp.value.trim().toUpperCase());
+    if (exact && exact.length === 1) choose(exact[0]);
+  };
+  if (c.sharedBy) { inp.value = c.file.name.replace(/\.[^.]+$/, ''); inp.onfocus = inp.oninput; }
+  box.append(inp, ul);
+  return box;
+}
+function drawCard(c) {
+  const [cls, text] = stateOf(c), sig = [cls, text, c.item && c.item.id, lang].join('|');
+  if (c.node && c.sig === sig) return c.node;
+  const n = c.node && c.node.contains(document.activeElement) && c.sig && c.sig.split('|')[2] === sig.split('|')[2] && document.activeElement.tagName === 'INPUT' ? null : el('article', 'card ' + cls);
+  if (!n) return c.node;                                  // someone is typing in this card
+  const pic = el('div', 'pic');
+  if (c.broken) pic.textContent = t.broken;
+  else { const im = el('img'); im.src = c.url; im.alt = ''; im.onerror = () => { if (!c.broken) { c.broken = true; drawCards(); } }; pic.append(im); }
+  const body = el('div', 'body');
+  if (c.item) { const nm = el('div', 'name', c.item.name); nm.dir = 'auto'; body.append(el('div', 'code', c.item.code), nm); }
+  else body.append(picker(c));
+  const f = el('div', 'file', c.pasted ? t.pasted : c.file.name); f.dir = 'auto'; f.title = f.textContent;
+  body.append(f, el('div', 'state', text));
+  n.append(pic, body);
+  if (!c.done && !c.sending) { const x = el('button', 'x', '×'); x.title = t.remove; x.setAttribute('aria-label', t.remove); x.disabled = busy; x.onclick = () => { dropCards(o => o !== c); draw(); }; n.append(x); }
+  if (c.node && c.node.isConnected) c.node.replaceWith(n);
+  c.node = n; c.sig = sig;
+  return n;
+}
+function drawCards() {
+  const tray = $('tray');
+  if (!cards.length) {
+    const e = el('div', 'empty'), ol = el('ol');
+    for (const k of ['e1', 'e2', 'e3']) ol.append(el('li', '', t[k]));
+    e.append(el('strong', '', t.eHead), ol); tray.replaceChildren(e);
+  } else {
+    const nodes = cards.map(drawCard);
+    if (nodes.length !== tray.children.length || nodes.some((n, i) => tray.children[i] !== n)) tray.replaceChildren(...nodes);
+  }
+  const s = cards.map(c => stateOf(c)[0]), n = k => s.filter(x => x === k).length;
+  $('bar').hidden = !cards.length;
+  $('sum').textContent = t.sum(n('ready'), n('fix'), n('skip'), n('done'));
+  $('send').textContent = t.send(n('ready')); $('send').disabled = busy || !n('ready') || preparing > 0;
+  $('clear').disabled = busy;
+}
+
+/* ---------- the shelf list ---------- */
+function search(q, missingOnly) {
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), code = q.trim().toUpperCase();
+  const r = items.filter(i => i.active && !(missingOnly && i.has) && words.every(w => i.key.includes(w)));
+  return code ? r.sort((a, b) => (b.code === code) - (a.code === code) || b.code.startsWith(code) - a.code.startsWith(code)) : r;
+}
+function drawRows() {
+  const all = search($('q').value, $('only').checked), show = all.slice(0, 150), ul = $('rows');
+  ul.replaceChildren(...show.map(i => {
+    const li = el('li'), b = el('button'), nm = el('span', '', i.name);
+    nm.dir = 'auto'; nm.title = i.name;
+    b.append(el('b', '', i.code), nm);
+    if (i.has) { nm.textContent = ''; nm.append(el('span', 'has', t.has), ' ', i.name); b.disabled = true; }
+    b.setAttribute('aria-pressed', target === i);
+    b.onclick = () => setTarget(target === i ? null : i);
+    li.append(b); return li;
+  }));
+  if (all.length > show.length) ul.append(el('li', 'note', t.more(all.length - show.length)));
+  if (!all.length) ul.append(el('li', 'note', t.none));
+}
+function setTarget(i) { target = i; drawRows(); drawDrop(); }
+function drawDrop() {
+  $('drop').classList.toggle('target', !!target);
+  $('dropTitle').textContent = target ? t.targetTitle(target.code) : t.dropTitle;
+  $('dropText').textContent = target ? target.name + '\n' + t.targetText : t.dropText;
+  $('dropText').style.whiteSpace = 'pre-line';
+  $('pickFolder').hidden = !!target; $('untarget').hidden = !target;
+}
+function drawTop() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
+  $('lang').textContent = t.lang; $('who').textContent = who ? t.who(who) : ''; $('q').placeholder = t.search; $('q').setAttribute('aria-label', t.search); $('q2').placeholder = t.search; $('q2').setAttribute('aria-label', t.search); $('ver').textContent = version ? t.ver(version) : '';
+  const on = items.filter(i => i.active);
+  $('count').innerHTML = on.length ? t.count(on.filter(i => i.has).length, on.length) : '';
+}
+function draw() { drawTop(); drawRows(); drawDrop(); drawCards(); }
+
+/* ---------- questions ---------- */
+function ask(title, text, yes) {
+  $('askTitle').textContent = title; $('askText').textContent = text; $('askYes').textContent = yes;
+  const d = $('ask'); d.returnValue = ''; d.showModal(); $('askNo').focus();
+  return new Promise(r => { d.onclose = () => r(d.returnValue === 'yes'); });
+}
+$('askYes').onclick = () => $('ask').close('yes');
+$('askNo').onclick = () => $('ask').close('');
+function askName() { $('name').value = who; $('nameBox').showModal(); }
+$('nameForm').onsubmit = e => { const v = $('name').value.trim(); if (!v) { e.preventDefault(); $('name').focus(); return; } who = v; store.set('who', v); drawTop(); };
+$('nameBox').oncancel = e => { if (!who) e.preventDefault(); };
+
+/* ---------- upload and remove ---------- */
+$('send').onclick = async () => {
+  if (!who) { askName(); return; }
+  const list = readyCards();
+  if (!list.length || busy || !await ask(t.askTitle(list.length), t.askText, t.askYes)) return;
+  busy = true; notice(); let ok = 0, stop = null;
+  $('prog').hidden = false; $('prog').max = list.length; $('prog').value = 0;
+  for (const c of list) {
+    c.sending = true; c.problem = null; drawCards();
+    try {
+      await call('add', { item: c.item.id, code: c.item.code, file: c.pasted ? 'pasted' : c.file.name, who }, c.blob);
+      c.done = true; c.item.has = true; c.blob = null; ok++;
+    } catch (e) {
+      c.problem = e.code; stop = e;
+      if (e.code === 'has_picture') { c.item.has = true; stop = null; }
+      else if (e.code === 'bad_picture') { c.broken = true; stop = null; }
+    }
+    c.sending = false; $('prog').value++;
+    drawCards();
+    if (stop) break;
+  }
+  busy = false; $('prog').hidden = true; draw();
+  if (stop && stop.code === 'closed') gate(t.closedTitle, explain(stop));
+  else notice([ok && t.sent(ok), stop && explain(stop)].filter(Boolean).join(' '), !stop);
+};
+let added = [], shown = 60;
+async function loadDone() {
+  $('doneTray').replaceChildren(el('div', 'empty', t.loadingText));
+  try { added = (await call('recent')).recent.map(([id, age, by]) => ({ item: byId.get(id) || { id, code: '', name: '', key: '' }, age, by })); }
+  catch (e) { $('doneTray').replaceChildren(el('div', 'empty', explain(e))); return; }
+  drawDone();
+}
+const seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { seen.unobserve(e.target); showPicture(e.target); } });
+async function showPicture(box) {
+  try {
+    const u = URL.createObjectURL(await call('picture', { item: box.dataset.id })), im = el('img');
+    im.alt = ''; im.onload = () => URL.revokeObjectURL(u); im.src = u; box.replaceChildren(im);
+  } catch { box.textContent = '—'; }
+}
+async function takeOff(a, node, swap) {
+  const i = a.item;
+  if (!who) { askName(); return; }
+  if (!await ask(swap ? t.swapTitle(i.code) : t.offTitle(i.code), swap ? t.swapText : t.offText, swap ? t.swap : t.offYes)) return;
+  for (const b of node.querySelectorAll('button')) b.disabled = true;
+  try {
+    await call('remove', { item: i.id, who });
+    i.has = false; added = added.filter(x => x !== a);
+    dropCards(c => c.item !== i);                         // the old picture must not be offered again
+    if (swap) { tab(false); $('q').value = i.code; draw(); setTarget(i); } else { drawDone(); draw(); }
+    pump();
+  } catch (e) {
+    for (const b of node.querySelectorAll('button')) b.disabled = false;
+    let m = node.querySelector('.state'); if (!m) { m = el('div', 'state'); node.querySelector('.pair').before(m); }
+    m.textContent = explain(e); node.classList.add('fix');
+  }
+}
+function drawDone() {
+  const tray = $('doneTray'), words = $('q2').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = added.filter(a => words.every(w => a.item.key.includes(w) || a.by.toLowerCase().includes(w)));
+  if (!list.length) { tray.replaceChildren(el('div', 'empty', added.length ? t.none : t.doneNone)); return; }
+  tray.replaceChildren(...list.slice(0, shown).map(a => {
+    const i = a.item, n = el('article', 'card'), pic = el('div', 'pic'), body = el('div', 'body'), nm = el('div', 'name', i.name), two = el('div', 'pair'), sw = el('button', '', t.swap), off = el('button', '', t.takeOff);
+    pic.dataset.id = i.id; nm.dir = 'auto';
+    const b = el('div', 'file', t.by(a.by.replace(/ \([^()]*\)$/, '')) + (lang === 'ar' ? '، ' : ', ') + t.ago(a.age)); b.title = a.by;
+    sw.onclick = () => takeOff(a, n, true); off.onclick = () => takeOff(a, n, false);
+    two.append(sw, off); body.append(el('div', 'code', i.code), nm, b, two); n.append(pic, body); seen.observe(pic); return n;
+  }));
+  if (list.length > shown) { const m = el('button', 'more', t.showMore(list.length - shown)); m.onclick = () => { shown += 60; drawDone(); }; tray.append(m); }
+}
+function tab(done) {
+  $('viewAdd').hidden = done; $('viewDone').hidden = !done;
+  $('tabAdd').setAttribute('aria-selected', !done); $('tabDone').setAttribute('aria-selected', done);
+  if (done) { shown = 60; $('q2').value = ''; loadDone(); }
+}
+
+/* ---------- wiring ---------- */
+$('tabAdd').onclick = () => tab(false); $('tabDone').onclick = () => tab(true);
+$('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; t = T[lang]; store.set('lang', lang); notice(); draw(); if (!$('viewDone').hidden) drawDone(); };
+$('q2').oninput = () => { shown = 60; drawDone(); };
+addEventListener('focus', refresh);
+$('who').onclick = askName; $('help').onclick = () => $('helpBox').showModal(); $('helpClose').onclick = () => $('helpBox').close();
+$('alertClose').onclick = () => notice(); $('gateRetry').onclick = load; $('untarget').onclick = () => setTarget(null);
+$('q').oninput = drawRows; $('only').onchange = drawRows;
+$('pickFiles').onclick = () => $('files').click(); $('pickFolder').onclick = () => $('folder').click();
+for (const id of ['files', 'folder']) $(id).onchange = e => { if (e.target.files.length) addFiles(e.target.files); e.target.value = ''; };
+$('clear').onclick = () => { dropCards(() => false); notice(); draw(); };
+let over = 0;
+addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); clearTimeout(over); over = setTimeout(() => $('drop').classList.remove('over'), 200); });
+addEventListener('drop', async e => {
+  e.preventDefault(); $('drop').classList.remove('over');
+  if (busy || !$('gate').hidden) return;
+  tab(false);
+  const roots = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean), plain = [...e.dataTransfer.files];
+  if (!roots.some(r => r.isDirectory)) { addFiles(plain); return; }
+  const out = [];
+  const walk = async en => {
+    if (en.isFile) { out.push(await new Promise((a, b) => en.file(a, b))); return; }
+    const rd = en.createReader(); for (;;) { const part = await new Promise((a, b) => rd.readEntries(a, b)); if (!part.length) break; for (const p of part) await walk(p); }
+  };
+  try { for (const r of roots) await walk(r); } catch { }
+  addFiles(out);
+});
+addEventListener('paste', e => {
+  const f = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'));
+  if (!f.length || busy || !$('gate').hidden || document.querySelector('dialog[open]')) return;
+  e.preventDefault(); tab(false); addFiles(f.slice(0, 1), true);
+});
+addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
+addEventListener('pagehide', () => { fetch('/api/bye', { method: 'POST', headers: { 'X-Token': token }, keepalive: true }).catch(() => { }); });
+setInterval(() => call('ping').catch(e => { if (e.code === 'closed' && !busy) gate(t.closedTitle, t.err.closed); }), 20000);
+drawTop(); load();

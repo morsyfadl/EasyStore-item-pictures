@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<link rel="icon" href="/icon.ico">
+<title>Item Pictures</title>
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:700;src:url(/fonts/arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:400;src:url(/fonts/latin-400.woff2) format("woff2");unicode-range:U+0000-05FF,U+2000-20CF}
+@font-face{font-family:Plex;font-weight:700;src:url(/fonts/latin-700.woff2) format("woff2");unicode-range:U+0000-05FF,U+2000-20CF}
+:root{--ink:#14161A;--paper:#fff;--ground:#E9EAED;--line:#C6C8CE;--muted:#5C5F67;--brand:#D71920;--brand-hover:#B8141A;--ok:#17795E;--alert:#A34808}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto 1fr;font:16px/1.55 Plex,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--ground)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 14px}
+button:hover{border-color:var(--ink)}
+button:disabled{cursor:default;color:var(--muted);border-color:var(--line)}
+button.main{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;padding:10px 26px}
+button.main:hover{background:var(--brand-hover)}
+button.main:disabled{background:#A9ACB3;border-color:#A9ACB3;color:#fff}
+button.text{border:0;background:none;padding:4px 6px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+button.text:hover{color:var(--ink)}
+input[type=text],input[type=search]{width:100%;border:1px solid var(--line);border-radius:3px;background:var(--paper);padding:8px 10px}
+:focus-visible{outline:3px solid #2C6BD6;outline-offset:1px}
+
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:22px;padding:0 20px;min-height:58px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}
+.tabs{display:flex;align-self:stretch;gap:2px}
+.tabs button{background:none;border:0;border-radius:0;color:#C9CBD1;padding:0 16px;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;font-weight:700;border-bottom-color:var(--brand)}
+header .space{flex:1}
+header .count{color:#D9DADF}
+header .count b{color:#fff}
+header button.text{color:#D9DADF}
+header button.text:hover{color:#fff}
+
+main{min-height:0;display:grid;grid-template-columns:330px 1fr}
+.shelf{background:var(--paper);border-inline-end:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-height:0}
+.find{padding:14px;border-bottom:1px solid var(--line)}
+.find label.tick{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--muted)}
+.rows{overflow:auto;margin:0;padding:0;list-style:none}
+.rows button{width:100%;border:0;border-bottom:1px solid #E4E5E9;border-radius:0;display:grid;grid-template-columns:62px 1fr;gap:10px;text-align:start;padding:9px 14px}
+.rows button:hover{background:#F3F4F6}
+.rows button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rows b{direction:ltr;text-align:start}
+.rows span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .has{color:var(--ok)}
+.rows .note{padding:14px;color:var(--muted)}
+
+.work{min-height:0;display:grid;grid-template-rows:auto auto 1fr auto}
+.drop{margin:18px 18px 0;background:var(--paper);border:2px dashed #8E9199;border-radius:4px;padding:20px 24px;display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap}
+.drop.over{border-color:var(--brand);border-style:solid}
+.drop.target{border-color:var(--ink);border-style:solid}
+.drop .say{flex:1 1 320px}
+.drop strong{display:block;font-size:19px}
+.drop .say span{color:var(--muted)}
+.drop .do{display:flex;gap:8px;flex-wrap:wrap}
+.alert{margin:14px 18px 0;background:var(--paper);border:1px solid var(--alert);border-inline-start-width:8px;padding:12px 16px;display:flex;gap:16px;align-items:center}
+.alert.good{border-color:var(--ok)}
+.alert p{margin:0;flex:1}
+.tray{overflow:auto;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:14px;align-content:start}
+/* a card reads like the sticker on a stock bin: picture, then the code large */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;position:relative;content-visibility:auto;contain-intrinsic-size:216px 330px}
+.card .pic{height:172px;display:grid;place-items:center;border-bottom:1px solid var(--line);color:var(--muted);padding:8px;text-align:center}
+.card img{max-width:100%;max-height:156px;display:block}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card .code{font-size:26px;line-height:1.15;font-weight:700;direction:ltr;text-align:start}
+[dir=rtl] .card .code{text-align:right}
+.card .name{line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .file{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .state{margin-top:auto;padding-top:8px;font-weight:700}
+.card.ready .state,.card.done .state{color:var(--ok)}
+.card.fix{border-color:var(--alert)}
+.card.fix .state{color:var(--alert)}
+.card.skip .state{color:var(--muted)}
+.card .x{position:absolute;top:6px;inset-inline-end:6px;width:32px;height:32px;padding:0;line-height:1;font-size:20px}
+.pick{position:relative;margin:4px 0}
+.pick ul{position:absolute;z-index:5;inset-inline:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--ink);max-height:230px;overflow:auto}
+.pick li button{width:100%;border:0;border-bottom:1px solid #E4E5E9;border-radius:0;text-align:start;padding:7px 10px;line-height:1.35}
+.pick li button:hover,.pick li button:focus{background:#F3F4F6}
+.card.open{content-visibility:visible;z-index:4}
+.bar{background:var(--paper);border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bar .sum{flex:1}
+progress{width:220px;height:12px;accent-color:var(--ok)}
+.empty{grid-column:1/-1;max-width:620px;margin:16px auto;color:var(--ink)}
+.empty ol{padding-inline-start:22px;margin:8px 0 0}
+.empty li{margin:7px 0}
+.done-view{min-height:0;grid-column:1/-1;overflow:auto}
+.done-view .top{padding:18px 18px 0;color:var(--muted);display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.done-view .top input{max-width:330px}
+.pair{display:flex;gap:6px;margin-top:4px}
+.pair button{flex:1;padding:6px 4px}
+.done-view .more{grid-column:1/-1;justify-self:center}
+
+dialog{border:1px solid var(--ink);border-radius:4px;padding:24px;max-width:480px;width:calc(100% - 40px);color:var(--ink)}
+dialog::backdrop{background:rgba(20,22,26,.55)}
+dialog h2{margin:0 0 8px;font-size:20px}
+dialog p{margin:0 0 18px;white-space:pre-line}
+dialog .do{display:flex;gap:10px;margin-top:18px}
+#gate{position:fixed;inset:0;background:var(--ground);display:grid;place-items:center;padding:24px;z-index:20}
+#gate div{max-width:520px;text-align:center}
+#gate h2{margin:0 0 6px}
+#gate p{margin:0 0 18px;white-space:pre-line}
+@media (max-width:820px){main{grid-template-columns:1fr;grid-template-rows:240px 1fr}.shelf{border-inline-end:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="title"></h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabAdd" aria-selected="true" data-t="tabAdd"></button>
+    <button role="tab" id="tabDone" aria-selected="false" data-t="tabDone"></button>
+  </div>
+  <div class="space"></div>
+  <div class="count" id="count"></div>
+  <button class="text" id="who"></button>
+  <button class="text" id="help" data-t="help"></button>
+  <button class="text" id="lang"></button>
+</header>
+
+<main id="viewAdd">
+  <section class="shelf">
+    <div class="find">
+      <input type="search" id="q" autocomplete="off">
+      <label class="tick"><input type="checkbox" id="only" checked> <span data-t="onlyMissing"></span></label>
+    </div>
+    <ul class="rows" id="rows"></ul>
+  </section>
+  <section class="work">
+    <div class="drop" id="drop">
+      <div class="say"><strong id="dropTitle"></strong><span id="dropText"></span></div>
+      <div class="do">
+        <button id="pickFiles" data-t="pickFiles"></button>
+        <button id="pickFolder" data-t="pickFolder"></button>
+        <button id="untarget" data-t="untarget" hidden></button>
+      </div>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <input type="file" id="folder" webkitdirectory hidden>
+    </div>
+    <div><div class="alert" id="alert" role="alert" hidden><p id="alertText"></p><button id="alertClose" data-t="ok"></button></div></div>
+    <div class="tray" id="tray"></div>
+    <div class="bar" id="bar" hidden>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <progress id="prog" hidden></progress>
+      <button id="clear" data-t="clear"></button>
+      <button class="main" id="send"></button>
+    </div>
+  </section>
+</main>
+
+<main id="viewDone" hidden>
+  <div class="done-view">
+    <div class="top"><span data-t="doneTop"></span><input type="search" id="q2" autocomplete="off"></div>
+    <div class="tray" id="doneTray"></div>
+  </div>
+</main>
+
+<dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
+<dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="main" data-t="save"></button></div></form></dialog>
+<dialog id="helpBox"><h2 data-t="helpTitle"></h2><p data-t="helpText"></p><p id="ver" style="color:var(--muted);margin:0"></p><div class="do"><button class="main" id="helpClose" data-t="ok"></button></div></dialog>
+<div id="gate"><div><h2 id="gateTitle"></h2><p id="gateText"></p><button class="main" id="gateRetry" data-t="retry" hidden></button></div></div>
+<script src="/app.js"></script>
+</body>
+</html>
