@@ -1,0 +1,46 @@
+name: Publish release
+
+# Puts the version in release/ on the Releases page. Runs only when the owner presses "Run workflow".
+# It builds and signs nothing: it publishes the owner's signed files, and only if everything matches.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Check the signed files
+        id: check
+        shell: pwsh
+        run: ./tools/check-release.ps1
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.check.outputs.version }}
+        run: |
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::notice::Version $V is already on the Releases page. Nothing to do."
+            exit 0
+          fi
+          cat > notes.md <<'N'
+          لتسطيب البرنامج أو تحديثه: نزّل ملف **Setup** وافتحه. لازم Easy Store يكون على الجهاز.
+          لو Windows ظهر له تحذير: More info وبعدها Run anyway.
+
+          **To install or update:** download the **Setup** file and open it. The computer needs Easy Store.
+          If Windows shows a warning: More info, then Run anyway. If it is blocked completely, extract the zip and open `Install.bat`.
+          N
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "EasyStore Item Pictures $V" --notes-file notes.md \
+            "release/EasyStore Item Pictures Setup $V.exe" "release/ItemPictures-$V.zip"
