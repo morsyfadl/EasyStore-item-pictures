@@ -68,19 +68,32 @@ function Get-WindowProfile {
     }
     return $dir
 }
-function Open-Window {
-    $extra = @("--app=$Url", '--window-size=1280,860', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync', '--disable-background-mode', '--disable-features=Translate,msEdgeTranslate')
-    try { $extra += '--user-data-dir="' + (Get-WindowProfile) + '"' } catch { }
+function Find-Browser {
     foreach ($exe in @('msedge.exe', 'chrome.exe')) {
         foreach ($hive in @('HKLM:', 'HKCU:')) {
             $k = "$hive\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\$exe"
             $path = $null
             try { $path = (Get-ItemProperty -LiteralPath $k -ErrorAction Stop).'(default)' } catch { }
             if ($path) { $path = $path.Trim('"') }
-            if ($path -and (Test-Path -LiteralPath $path)) { Start-Process -FilePath $path -ArgumentList $extra; return }
+            if ($path -and (Test-Path -LiteralPath $path)) { return $path }
         }
     }
-    Start-Process $Url
+    return ''
+}
+$Plain = @('--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync', '--disable-background-mode', '--disable-features=Translate,msEdgeTranslate')
+function Open-Window {
+    $extra = @("--app=$Url", '--window-size=1280,860') + $Plain
+    try { $extra += '--user-data-dir="' + (Get-WindowProfile) + '"' } catch { }
+    $path = Find-Browser
+    if ($path) { Start-Process -FilePath $path -ArgumentList $extra } else { Start-Process $Url }
+}
+# Google Images in an ordinary browser window with a profile of its own, apart from the program's window.
+# The address is fixed here; only the search words come from the page. The next search opens as a tab in the same window.
+function Get-GoogleUrl([string]$words) { return 'https://www.google.com/search?udm=2&q=' + [Uri]::EscapeDataString((Limit $words.Trim() 200)) }
+function Open-Google([string]$words) {
+    $u = Get-GoogleUrl $words
+    $path = Find-Browser
+    if ($path) { Start-Process -FilePath $path -ArgumentList (@('--window-size=1000,860') + $Plain + @(('--user-data-dir="' + (Join-Path $LogDir 'google') + '"'), $u)) } else { Start-Process $u }
 }
 
 # --- small helpers --------------------------------------------------------------------
@@ -197,6 +210,7 @@ function Invoke-Api([string]$name, $req, $res) {
         }
         'shop'   { Send $res 200 'application/json; charset=utf-8' (Get-ShopPage ([int]$q['page'])) }
         'search' { Send $res 200 'application/json; charset=utf-8' (Find-WebPictures ([string]$q['q'])) }
+        'google' { Open-Google ([string]$q['q']); Send-Json $res '{"ok":true}' }
         'fetch'  { $w = Get-WebPicture ([string]$q['url']); Send $res 200 $w.type $w.bytes }
         'repo' { Start-Process 'https://github.com/morsyfadl/EasyStore-item-pictures'; Send-Json $res '{"ok":true}' }   # this one address only
         'ping' { Send-Json $res '{"ok":true}' }

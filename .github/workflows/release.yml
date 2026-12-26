@@ -39,7 +39,7 @@ jobs:
 
           لتسطيب البرنامج أو تحديثه، نزّل ملف Setup وافتحه. لازم Easy Store يكون على الجهاز.
 
-          لو Windows ظهر له تحذير، دوس More info وبعدها Run anyway.
+          لو ظهرت شاشة زرقا من Windows، دوس More info وبعدها Run anyway. [الشرح بالصور](https://github.com/morsyfadl/EasyStore-item-pictures#setup)
 
           </div>
 
@@ -47,7 +47,7 @@ jobs:
 
           **To install or update:** download the **Setup** file and open it. The computer needs Easy Store.
 
-          If Windows shows a warning, press More info, then Run anyway. If it is blocked completely, extract the zip and open `Install.bat`.
+          If Windows shows a blue warning, press More info, then Run anyway ([with pictures](https://github.com/morsyfadl/EasyStore-item-pictures#setup)).
           N
           # every page gets the same instructions, older versions too
           for T in $(gh release list --repo "$GITHUB_REPOSITORY" --json tagName --jq '.[].tagName'); do

@@ -39,7 +39,7 @@ header .count b{color:#fff}
 header button.text{color:#D9DADF}
 header button.text:hover{color:#fff}
 
-main{min-height:0;display:grid;grid-template-columns:330px 1fr}
+main{min-height:0;display:grid;grid-template-columns:360px 1fr}
 .shelf{background:var(--paper);border-inline-end:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-height:0}
 .find{padding:14px;border-bottom:1px solid var(--line)}
 .find label.tick{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--muted)}
@@ -86,10 +86,14 @@ main{min-height:0;display:grid;grid-template-columns:330px 1fr}
 .card.open{content-visibility:visible;z-index:4}
 .rows .qty{color:var(--muted);font-size:13px;margin-inline-start:auto;flex:none;padding-inline-start:4px}
 .rows .line .has{flex:none}
+.rows .web{color:var(--ok)}
+.rows button[aria-pressed=true] .web{color:#8FDCC4}
+.card .small{color:var(--alert);font-size:13px}
 .rows button[aria-pressed=true] .qty{color:#C9CBD1}
 .rows .line{display:flex;gap:4px;align-items:baseline}
+button.strong{font-weight:700;border:2px solid var(--ink);padding:9px 26px}
 button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.look{margin:12px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.look{margin:12px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;grid-template-columns:1fr auto auto auto;gap:8px}
 .finds{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:38vh;overflow:auto}
 .finds:empty{display:none}
 .finds button{padding:4px;height:118px;display:grid;place-items:center;overflow:hidden;position:relative}
@@ -101,7 +105,7 @@ button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .card.fix .same{margin-top:8px;border-color:var(--alert)}
 .names{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .names button{font-weight:700;padding:9px 18px}
-.names button.last{background:var(--ink);border-color:var(--ink);color:#fff}
+.names button.last{border:2px solid var(--ink)}
 #newName{display:block;margin-bottom:6px;color:var(--muted)}
 .who-view{padding:24px 28px}
 .who-view h2{margin:0 0 14px;font-size:20px}
@@ -171,7 +175,7 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
       <input type="file" id="folder" webkitdirectory hidden>
     </div>
     <div><form class="look" id="look" hidden>
-        <input type="search" id="words" autocomplete="off" dir="auto"><button class="dark" id="find" data-t="find"></button><button type="button" id="skip" data-t="skip"></button>
+        <input type="search" id="words" autocomplete="off" dir="auto"><button class="dark" id="find" data-t="find"></button><button type="button" id="google" data-t="google"></button><button type="button" id="skip" data-t="skip"></button>
         <div class="finds" id="finds"></div>
       </form><div class="alert" id="alert" role="alert" hidden><p id="alertText"></p><button id="alertClose" data-t="ok"></button></div></div>
     <div class="tray" id="tray"></div>
@@ -196,7 +200,7 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
 </main>
 
 <dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
-<dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><div class="names" id="names"></div><label for="name" id="newName" data-t="newName"></label><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="main" data-t="save"></button></div></form></dialog>
+<dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><div class="names" id="names"></div><label for="name" id="newName" data-t="newName"></label><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="strong" data-t="save"></button></div></form></dialog>
 <dialog id="helpBox"><h2 data-t="helpTitle"></h2><p data-t="helpText"></p><p id="ver" style="margin:0"></p><button class="text" id="repo" data-t="repo" style="padding-inline:0"></button><div class="do"><button class="main" id="helpClose" data-t="ok"></button></div></dialog>
 <div id="gate"><div><h2 id="gateTitle"></h2><p id="gateText"></p><button class="main" id="gateRetry" data-t="retry" hidden></button></div></div>
 <script src="/app.js"></script>
