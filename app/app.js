@@ -4,16 +4,16 @@ const pics = n => n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n
 const T = {
   ar: {
     title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', tabWho: 'مين ضاف كام', qty: n => `متاح ${n}`, off: 'غير نشط',
-    fromSite: n => `صور من موقعنا (${n})`, siteLoading: 'بيجيب صور الموقع…', google: 'صور Google', googleOut: 'افتحها في شباك لوحدها', googleClose: 'اقفل Google', googleTip: 'دوس على الصورة عشان تكبر، وبعدها اسحب الكبيرة هنا.', onSite: 'موقعنا', notOnSite: 'الكود ده مالوش صورة على موقعنا.', small: 'صورة صغيرة، ممكن تطلع مش واضحة', skip: 'اللي بعده', siteTag: 'موقعنا',
+    fromSite: n => `صور من موقعنا (${n})`, siteLoading: 'بيجيب صور الموقع…', google: 'صور Google', googleOut: 'افتحها في شباك لوحدها', googleClose: 'اقفل Google', googleTip: 'دوس على الصورة عشان تكبر، وبعدها كليك يمين عليها واختار Copy image. هتتضاف لوحدها.', googleAsk: 'لو Edge سأل عن الحافظة (clipboard)، دوس Allow أو السماح. ده مرة واحدة بس.', googlePaste: 'دوس على الصورة عشان تكبر، وبعدها كليك يمين عليها واختار Copy image. حرّك الماوس هنا ودوس Ctrl+V.', took: c => `اتضافت صورة ${c} ✓`, g0: 'على موقعنا، وموجود في المخزن', g1: 'على موقعنا، ومش في المخزن', g2: 'موجود في المخزن', g3: 'مش في المخزن', gSite: 'على موقعنا', gRest: 'باقي الأصناف', siteWait: 'بيشوف مين له صورة على موقعنا…', newsTitle: v => `الجديد في نسخة ${v}`, newsAll: 'الجديد في كل نسخة', onSite: 'موقعنا', notOnSite: 'الكود ده مالوش صورة على موقعنا.', small: 'صورة صغيرة، ممكن تطلع مش واضحة', skip: 'اللي بعده', siteTag: 'موقعنا',
     siteSays: 'على الموقع', sitePrice: p => `${p} جنيه`, checkSite: 'السعر مختلف عن الموقع، اتأكد إنه نفس الصنف', same: 'أيوه، نفس الصنف', siteAdded: n => `راجع ${pics(n)} من موقعنا قبل الرفع، ممكن الكود يكون لصنف تاني.`,
     whoTitle: 'مين ضاف كام', whoName: 'الاسم', whoWeek: 'آخر 7 أيام', whoAll: 'الكل', goalStock: (a, b) => `الموجود في المخزن: ${a} من ${b} ليهم صورة`, goalAll: (a, b) => `كل الأصناف: ${a} من ${b}`, newName: 'أو اكتب اسم جديد', help: 'المساعدة', helpBack: 'رجوع لإضافة الصور', lang: 'English',
     count: (a, b) => `<b>${a}</b> من ${b} صنف ليهم صورة`, who: n => `الاسم: ${n}`,
     search: 'ابحث بالكود أو الاسم', onlyMissing: 'اللي من غير صورة بس',
-    more: n => `و${n} صنف تاني. اكتب في البحث عشان تلاقيهم.`, none: 'مفيش صنف بالاسم أو الكود ده.', has: 'له صورة',
+    none: 'مفيش صنف بالاسم أو الكود ده.', has: 'له صورة',
     dropTitle: 'اسحب الصور هنا', dropText: 'لو اسم الصورة هو كود الصنف (زي E066.jpg) هتتعرف لوحدها.',
     targetTitle: c => `ضيف صورة للصنف ${c}`, targetText: 'اسحب الصورة هنا، أو الصقها (Ctrl+V)، أو اختارها من الجهاز.',
     pickFiles: 'اختار صور', pickFolder: 'اختار فولدر', untarget: 'إلغاء اختيار الصنف',
-    e1: 'اختار صنف من القايمة. اللي ليهم صورة على موقعنا في الأول.', e2: 'دوس على صورته من موقعنا، أو دوس «صور Google» واسحب الصورة للمربع اللي فوق.', e3: 'راجع إن كل صورة فوق الاسم الصح، وبعدها دوس رفع.', eHead: 'إزاي تضيف صور', eMore: 'الشرح الكامل',
+    e1: 'اختار صنف من القايمة. اللي ليهم صورة على موقعنا في الأول.', e2: 'دوس على صورته من موقعنا، أو دوس «صور Google» وانسخ صورة من هناك.', e3: 'راجع إن كل صورة فوق الاسم الصح، وبعدها دوس رفع.', eHead: 'إزاي تضيف صور', eMore: 'الشرح الكامل',
     working: 'بتتجهز…', ready: 'جاهزة للرفع', done: 'اترفعت', sending: 'بتترفع…',
     noItem: 'اختار الصنف', noItemHint: 'الكود أو الاسم', shared: n => n === 2 ? 'الكود ده على صنفين، اختار الصح' : `الكود ده على ${n} أصناف، اختار الصح`, dup: 'فيه صورتين لنفس الصنف، شيل واحدة', hasPic: 'الصنف له صورة، مش هتترفع', broken: 'الصورة مش بتفتح، احفظها JPG وجرب تاني', failed: 'ماترفعتش، جرب تاني',
     pasted: 'صورة منسوخة', remove: 'شيل', clear: 'فضّي القايمة', send: n => n ? `رفع ${pics(n)}` : 'رفع',
@@ -21,7 +21,7 @@ const T = {
     askTitle: n => `ترفع ${pics(n)} على Easy Store؟`, askText: 'راجعت إن كل صورة مطابقة لاسم الصنف؟', askYes: 'رفع', back: 'رجوع',
     sent: n => `تم رفع ${pics(n)}. لو الصنف مفتوح في Easy Store، اقفله وافتحه تاني عشان الصورة تظهر.`,
     noFiles: 'مفيش صور في اللي اخترته. لو بتسحب صورة من موقع، انسخها والصقها هنا.',
-    doneTop: 'كل الصور اللي اتضافت بالبرنامج ده، من أي جهاز. لو صورة غلط، بدّلها أو شيلها.', showMore: n => `اعرض كمان (${n})`, swap: 'بدّلها', swapTitle: c => `تبدّل صورة ${c}؟`, swapText: 'الصورة القديمة هتتشال دلوقتي، وبعدها ضيف الجديدة.', ver: v => `صور الأصناف، نسخة ${v}`, repo: 'صفحة البرنامج على GitHub', updated: v => `البرنامج اتحدث لنسخة ${v}.`, doneNone: 'لسه مفيش صور اتضافت.', takeOff: 'شيلها',
+    doneTop: 'كل الصور اللي اتضافت بالبرنامج ده، من أي جهاز. لو صورة غلط، بدّلها أو شيلها.', showMore: n => `اعرض كمان (${n})`, swap: 'بدّلها', swapTitle: c => `تبدّل صورة ${c}؟`, swapText: 'الصورة القديمة هتتشال دلوقتي، وبعدها ضيف الجديدة.', ver: v => `صور الأصناف، نسخة ${v}`, repo: 'صفحة البرنامج على GitHub', doneNone: 'لسه مفيش صور اتضافت.', takeOff: 'شيلها',
     offTitle: c => `تشيل صورة ${c}؟`, offText: 'الصنف نفسه مش هيتغير، الصورة بس اللي هتتشال.', offYes: 'شيل الصورة', by: n => `ضافها ${n}`, ago: s => s < 3600 ? `من ${Math.max(1, Math.round(s / 60))} دقيقة` : s < 86400 ? `من ${Math.round(s / 3600)} ساعة` : `من ${Math.round(s / 86400)} يوم`,
     nameTitle: 'مين بيستخدم البرنامج؟', nameText: 'بيتسجل مع كل صورة عشان نعرف مين ضافها.', save: 'حفظ', ok: 'تمام', retry: 'جرب تاني',
     loading: 'بيفتح Easy Store…', loadingText: 'ثواني.', gateTitle: 'مش قادر يكمل', closedTitle: 'البرنامج اتقفل', 
@@ -29,16 +29,16 @@ const T = {
   },
   en: {
     title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', tabWho: 'Who added what', qty: n => `stock ${n}`, off: 'inactive',
-    fromSite: n => `Pictures from our website (${n})`, siteLoading: 'Getting the website pictures…', google: 'Google Images', googleOut: 'Open in a separate window', googleClose: 'Close Google', googleTip: 'Press a picture to make it bigger, then drag the big one here.', onSite: 'website', notOnSite: 'This code has no picture on our website.', small: 'Small picture, it may look blurry', skip: 'Next item', siteTag: 'Our website',
+    fromSite: n => `Pictures from our website (${n})`, siteLoading: 'Getting the website pictures…', google: 'Google Images', googleOut: 'Open in a separate window', googleClose: 'Close Google', googleTip: 'Press a picture to make it bigger, then right-click it and choose Copy image. It is added by itself.', googleAsk: 'If Edge asks about the clipboard, press Allow. It asks only once.', googlePaste: 'Press a picture to make it bigger, then right-click it and choose Copy image. Move the mouse here and press Ctrl+V.', took: c => `Picture added for ${c} ✓`, g0: 'On our website, in stock', g1: 'On our website, not in stock', g2: 'In stock', g3: 'Not in stock', gSite: 'On our website', gRest: 'Other items', siteWait: 'Checking which items have a picture on our website…', newsTitle: v => `What is new in version ${v}`, newsAll: 'What is new in each version', onSite: 'website', notOnSite: 'This code has no picture on our website.', small: 'Small picture, it may look blurry', skip: 'Next item', siteTag: 'Our website',
     siteSays: 'On the website', sitePrice: p => `${p} EGP`, checkSite: 'The website price is different, check it is the same item', same: 'Yes, same item', siteAdded: n => `Check ${n} picture${n > 1 ? 's' : ''} from our website before uploading, a code can belong to another product there.`,
     whoTitle: 'Who added what', whoName: 'Name', whoWeek: 'Last 7 days', whoAll: 'All', goalStock: (a, b) => `In stock: ${a} of ${b} have a picture`, goalAll: (a, b) => `All items: ${a} of ${b}`, newName: 'Or type a new name', help: 'Help', helpBack: 'Back to adding pictures', lang: 'عربي',
     count: (a, b) => `<b>${a}</b> of ${b} items have a picture`, who: n => `Name: ${n}`,
     search: 'Search by code or name', onlyMissing: 'Only items without a picture',
-    more: n => `${n} more. Type in the search to find them.`, none: 'No item with that code or name.', has: 'has picture',
+    none: 'No item with that code or name.', has: 'has picture',
     dropTitle: 'Drop pictures here', dropText: 'A picture named with the item code (like E066.jpg) is matched for you.',
     targetTitle: c => `Add a picture for ${c}`, targetText: 'Drag the picture here, paste it (Ctrl+V), or choose it from this computer.',
     pickFiles: 'Choose pictures', pickFolder: 'Choose a folder', untarget: 'Deselect item',
-    e1: 'Choose an item from the list. Items with a picture on our website come first.', e2: 'Press its website picture, or press Google Images and drag a picture to the box above.', e3: 'Check that each picture sits above the right name, then press Upload.', eHead: 'How to add pictures', eMore: 'Full guide',
+    e1: 'Choose an item from the list. Items with a picture on our website come first.', e2: 'Press its website picture, or press Google Images and copy a picture there.', e3: 'Check that each picture sits above the right name, then press Upload.', eHead: 'How to add pictures', eMore: 'Full guide',
     working: 'Preparing…', ready: 'Ready to upload', done: 'Uploaded', sending: 'Uploading…',
     noItem: 'Choose the item', noItemHint: 'Code or name', shared: n => `${n} items share this code, choose the right one`, dup: 'Two pictures for the same item, remove one', hasPic: 'Already has a picture, will not upload', broken: 'Cannot open this picture, save it as JPG and try again', failed: 'Not uploaded, try again',
     pasted: 'Pasted picture', remove: 'Remove', clear: 'Clear list', send: n => n ? `Upload ${n} picture${n > 1 ? 's' : ''}` : 'Upload',
@@ -46,7 +46,7 @@ const T = {
     askTitle: n => `Upload ${n} picture${n > 1 ? 's' : ''} to Easy Store?`, askText: 'Have you checked that each picture matches its item name?', askYes: 'Upload', back: 'Go back',
     sent: n => `${n} picture${n > 1 ? 's' : ''} uploaded. If an item is open in Easy Store, close and reopen it to see the picture.`,
     noFiles: 'No pictures in what you chose. To use a picture from a website, copy it and paste it here.',
-    doneTop: 'Every picture added with this tool, from any computer. If one is wrong, replace or remove it.', showMore: n => `Show more (${n})`, swap: 'Replace', swapTitle: c => `Replace the picture of ${c}?`, swapText: 'The old picture is removed now, then you add the new one.', ver: v => `Item Pictures, version ${v}`, repo: 'The program\'s page on GitHub', updated: v => `The program was updated to version ${v}.`, doneNone: 'No pictures added yet.', takeOff: 'Remove',
+    doneTop: 'Every picture added with this tool, from any computer. If one is wrong, replace or remove it.', showMore: n => `Show more (${n})`, swap: 'Replace', swapTitle: c => `Replace the picture of ${c}?`, swapText: 'The old picture is removed now, then you add the new one.', ver: v => `Item Pictures, version ${v}`, repo: 'The program\'s page on GitHub', doneNone: 'No pictures added yet.', takeOff: 'Remove',
     offTitle: c => `Remove the picture of ${c}?`, offText: 'The item itself does not change, only its picture is removed.', offYes: 'Remove picture', by: n => `Added by ${n}`, ago: s => s < 3600 ? `${Math.max(1, Math.round(s / 60))} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`,
     nameTitle: 'Who is using the program?', nameText: 'It is saved with each picture so we know who added it.', save: 'Save', ok: 'OK', retry: 'Try again',
     loading: 'Opening Easy Store…', loadingText: 'A few seconds.', gateTitle: 'Cannot continue', closedTitle: 'The tool has closed',
@@ -98,11 +98,10 @@ function takeItems(j) {
   items.forEach((i, n) => { i.n = n; });
   order();
 }
-// Items with a picture on our website first, and in stock before out of stock. Nothing is left out.
-function order() {
-  const rank = i => (siteFor(i) ? 0 : 2) + (i.stock > 0 ? 0 : 1);
-  items.sort((a, b) => rank(a) - rank(b) || a.n - b.n);
-}
+// Four groups: on our website (in stock, then not), then the others (in stock, then not).
+// Inside each group the order is EasyStore's own. Nothing is left out.
+const groupOf = i => (siteFor(i) ? 0 : 2) + (i.stock > 0 ? 0 : 1);
+function order() { items.sort((a, b) => groupOf(a) - groupOf(b) || a.n - b.n); }
 async function load() {
   gate(t.loading, t.loadingText);
   try {
@@ -110,10 +109,11 @@ async function load() {
     try { await document.fonts.ready; } catch { }
     gate();
     draw();
-    await loadPeople(); askName(); loadSite();
+    await loadPeople();
     const last = store.get('version');
-    if (last && last !== version) notice(t.updated(version), true);
+    if (last && last !== version) news = NEWS.filter(([v]) => newer(v, last) && !newer(v, version));
     store.set('version', version);
+    askName(); loadSite();
   } catch (e) { gate(e.code === 'closed' ? t.closedTitle : t.gateTitle, explain(e), e.code !== 'closed'); }
 }
 // someone else may have added pictures meanwhile: refresh quietly when coming back to the window
@@ -273,39 +273,53 @@ function search(q, missingOnly) {
   const r = items.filter(i => !(missingOnly && i.has) && words.every(w => i.key.includes(w)));
   return code ? r.sort((a, b) => (b.code === code) - (a.code === code) || b.code.startsWith(code) - a.code.startsWith(code)) : r;
 }
-function drawRows() {
-  const all = search($('q').value, $('only').checked), show = all.slice(0, 150), ul = $('rows');
-  ul.replaceChildren(...show.map(i => {
-    const li = el('li'), b = el('button'), nm = el('span', '', i.name);
-    nm.dir = 'auto'; nm.title = i.name;
-    const line = el('span', 'line');
-    if (i.has) { line.append(el('span', 'has', t.has)); b.disabled = true; }
-    line.append(nm);
-    if (!i.has && siteFor(i)) line.append(el('span', 'qty web', t.onSite));
-    if (i.stock > 0) line.append(el('span', 'qty', t.qty(+i.stock.toFixed(2))));
-    if (!i.active) line.append(el('span', 'qty', t.off));
-    b.append(el('b', '', i.code), line);
-    b.setAttribute('aria-pressed', target === i);
-    b.onclick = () => setTarget(target === i ? null : i);
-    li.append(b); return li;
-  }));
-  if (all.length > show.length) ul.append(el('li', 'note', t.more(all.length - show.length)));
-  if (!all.length) ul.append(el('li', 'note', t.none));
+let rowsShown = 200, rowsFor = '', siteLoading = false;
+function row(i) {
+  const li = el('li'), b = el('button'), nm = el('span', '', i.name);
+  nm.dir = 'auto'; nm.title = i.name;
+  const line = el('span', 'line');
+  if (i.has) { line.append(el('span', 'has', t.has)); b.disabled = true; }
+  line.append(nm);
+  if (!i.has && siteFor(i)) line.append(el('span', 'qty web', t.onSite));
+  if (i.stock > 0) line.append(el('span', 'qty', t.qty(+i.stock.toFixed(2))));
+  if (!i.active) line.append(el('span', 'qty', t.off));
+  b.append(el('b', '', i.code), line);
+  b.setAttribute('aria-pressed', target === i);
+  b.onclick = () => setTarget(target === i ? null : i);
+  li.append(b); return li;
 }
+function drawRows() {
+  const q = $('q').value.trim(), all = search(q, $('only').checked), ul = $('rows'), key = q + '|' + $('only').checked;
+  if (key !== rowsFor) { rowsFor = key; rowsShown = 200; ul.scrollTop = 0; }
+  if (target) rowsShown = Math.max(rowsShown, all.indexOf(target) + 100);
+  const size = {}; if (!q) for (const i of all) size[groupOf(i)] = (size[groupOf(i)] || 0) + 1;
+  const out = []; let at = -1;
+  if (siteLoading && !q) { const w = el('li', 'note wait-line', t.siteWait); w.prepend(el('span', 'spin')); out.push(w); }
+  for (const i of all.slice(0, rowsShown)) {
+    const g = groupOf(i);
+    if (!q && g !== at) { at = g; out.push(el('li', 'group', `${hasStock ? t['g' + g] : g < 2 ? t.gSite : t.gRest} (${size[g]})`)); }
+    out.push(row(i));
+  }
+  if (!all.length) out.push(el('li', 'note', t.none));
+  ul.replaceChildren(...out);
+  ul.dataset.left = Math.max(0, all.length - rowsShown);
+}
+$('rows').onscroll = () => { const u = $('rows'); if (+u.dataset.left && u.scrollTop + u.clientHeight > u.scrollHeight - 900) { rowsShown += 300; drawRows(); } };
+const showTarget = () => { const b = $('rows').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' }); };
 function setTarget(i) {
   target = i; drawRows(); drawDrop();
   $('look').hidden = !i; $('finds').replaceChildren();
   if (!i) { web(false); return; }
   $('words').value = i.name.replace(/["()]+/g, ' ').replace(/\s+/g, ' ').trim();
-  showFinds([], !siteFor(i) && site.size ? t.notOnSite : '');
+  showFinds(!siteFor(i) && site.size ? t.notOnSite : '');
   if (webOn) web(true);
 }
 
 function drawDrop() {
   $('drop').classList.toggle('target', !!target);
   $('dropTitle').textContent = target ? t.targetTitle(target.code) : t.dropTitle;
-  $('dropText').textContent = target ? target.name + '\n' + (webOn ? t.googleTip : t.targetText) : t.dropText;
-  $('dropText').style.whiteSpace = 'pre-line';
+  $('dropText').textContent = target ? target.name + '\n' + (webOn ? (clipState === 'denied' ? t.googlePaste : t.googleTip) + (clipState === 'prompt' ? '\n' + t.googleAsk : '') : t.targetText) : t.dropText;
+  $('dropText').style.whiteSpace = 'pre-line'; $('took').textContent = webOn && tookFor ? t.took(tookFor) : '';
   const n = siteLeft().length; $('fromSite').hidden = !!target || !n; $('fromSite').textContent = t.fromSite(n);
   $('pickFolder').hidden = !!target; $('untarget').hidden = !target;
 }
@@ -323,21 +337,22 @@ function draw() { drawTop(); drawRows(); drawDrop(); drawCards(); }
 // The website uses our item codes, but a few codes belong to another product there, so a person always checks.
 async function loadSite() {
   if (!hasShop) return;
-  try { const o = JSON.parse(store.get('site') || '{}'); if (o.at > Date.now() - 86400000) { site = new Map(o.list); order(); draw(); return; } } catch { }
-  const m = new Map();
+  const put = list => { site = new Map(list); order(); draw(); if (target) showTarget(); };
+  try { const o = JSON.parse(store.get('site2') || '{}'); if (o.list && o.list.length) { put(o.list); if (o.at > Date.now() - 86400000) return; } } catch { }
+  const m = new Map(); siteLoading = !site.size; drawRows();
   try {
     for (let page = 1; page <= 40; page++) {
       const list = await call('shop', { page });
       if (!Array.isArray(list) || !list.length) break;
       for (const p of list) {
-        const code = String(p.sku || '').trim().toUpperCase(), src = p.images && p.images[0] && p.images[0].src;
-        if (!code || !src || !byCode.has(code)) continue;
+        const code = String(p.sku || '').trim().toUpperCase(), pics = (p.images || []).filter(i => i.src).slice(0, 5).map(i => [i.src, i.thumbnail || i.src]);
+        if (!code || !pics.length || !byCode.has(code)) continue;
         const d = el('textarea'); d.innerHTML = String(p.name).replace(/</g, '&lt;');
-        m.set(code, { name: d.value, price: p.prices ? Number(p.prices.price) / 10 ** (p.prices.currency_minor_unit || 0) : 0, pics: p.images.slice(0, 5).map(i => i.src) });
+        m.set(code, { name: d.value, price: p.prices ? Number(p.prices.price) / 10 ** (p.prices.currency_minor_unit || 0) : 0, pics });
       }
     }
-  } catch { return; }                                       // no website, no problem: everything else still works
-  site = m; store.set('site', JSON.stringify({ at: Date.now(), list: [...m] })); order(); draw();
+  } catch { siteLoading = false; drawRows(); return; }      // no website, no problem: everything else still works
+  siteLoading = false; store.set('site2', JSON.stringify({ at: Date.now(), list: [...m] })); store.set('site', ''); put(m);
 }
 const siteFor = i => (byCode.get(i.code) || []).length === 1 ? site.get(i.code) : null;
 const siteLeft = () => items.filter(i => !i.has && siteFor(i) && !cards.some(c => c.item === i));
@@ -355,19 +370,29 @@ $('fromSite').onclick = async () => {
   let n = 0;
   for (const i of siteLeft().slice(0, 20)) {
     const s = siteFor(i);
-    try { addCard(i, await toFile(s.pics[0]), { site: s, check: !samePrice(i, s) }); n++; drawCards(); pump(); } catch (e) { if (e.code === 'closed') break; site.delete(i.code); }
+    try { addCard(i, await toFile(s.pics[0][0]), { site: s, check: !samePrice(i, s) }); n++; drawCards(); pump(); } catch (e) { if (e.code === 'closed') break; site.delete(i.code); }
   }
   fetching = false; $('fromSite').disabled = false; draw(); pump();
   if (n) notice(t.siteAdded(n));
 };
-function showFinds(list, text) {
-  const s = target && siteFor(target), all = [...(s ? s.pics.map(u => ({ url: u, site: s })) : []), ...list];
-  $('finds').replaceChildren(...all.map(f => {
-    const b = el('button'), im = el('img'); b.type = 'button'; b.title = f.site ? f.site.name : f.title || ''; im.alt = b.title;
-    if (f.site) { b.append(el('span', 'tag', t.siteTag)); call('fetch', { url: f.url }).then(x => { im.onload = () => URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(x); }, () => b.remove()); }
-    else { im.src = f.thumb; im.referrerPolicy = 'no-referrer'; im.onerror = () => b.remove(); }
-    b.prepend(im); b.onclick = () => take(f, b); return b;
-  }), ...(text ? [el('p', '', text)] : []));
+function showFinds(text) {
+  const i = target, s = i && siteFor(i), tiles = (s ? s.pics : []).map(([url, small]) => {
+    const b = el('button'); b.type = 'button'; b.title = s.name;
+    b.append(el('span', 'spin'), el('span', 'tag', t.siteTag)); b.onclick = () => take({ url, site: s }, b);
+    return { b, url, small };
+  });
+  $('finds').replaceChildren(...tiles.map(x => x.b), ...(text ? [el('p', '', text)] : []));
+  // one after the other, and no longer than the item stays chosen
+  (async () => {
+    for (const x of tiles) {
+      if (!x.b.isConnected) return;
+      try {
+        const u = URL.createObjectURL(await call('fetch', { url: x.small }).catch(e => { if (x.small === x.url) throw e; return call('fetch', { url: x.url }); }));
+        const im = el('img'); im.alt = ''; im.src = u; await im.decode(); URL.revokeObjectURL(u);
+        x.b.querySelector('.spin').replaceWith(im);
+      } catch { x.b.remove(); }
+    }
+  })();
 }
 async function take(f, b) {
   const i = target; if (!i || fetching) return;
@@ -382,14 +407,14 @@ async function take(f, b) {
 function next(from) {
   const l = search($('q').value, true).filter(i => i === from || !cards.some(c => c.item === i)), k = l.indexOf(from), n = l[k + 1] || null;
   setTarget(n);
-  if (n) { const b = $('rows').querySelector('[aria-pressed=true]'); if (b) b.scrollIntoView({ block: 'nearest' }); }
+  if (n) showTarget();
 }
 $('skip').onclick = () => { if (target) next(target); };
 // Google Images inside this window. Google's own page is shown in a frame that cannot reach this one;
-// the person drags a picture out of it (or copies it and pastes it here).
+// the browser does not let a picture be dragged out of it, so the person copies it there and this window takes it.
 let webOn = false, webFor = '';
 function web(on) {
-  webOn = on && !!target;
+  webOn = on && !!target; if (!webOn) tookFor = '';
   $('web').hidden = !webOn; $('viewAdd').classList.toggle('web', webOn); drawDrop();
   const q = webOn ? $('words').value.trim().slice(0, 200) : '';
   if (q === webFor) return;
@@ -398,12 +423,44 @@ function web(on) {
   const f = el('iframe'); f.id = 'frame'; f.title = t.google; f.referrerPolicy = 'no-referrer';
   f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
   f.src = q ? 'https://www.google.com/search?igu=1&udm=2&q=' + encodeURIComponent(q) : 'about:blank';
+  if (q) { const off = () => { if (f.isConnected) $('web').classList.remove('loading'); }; $('web').classList.add('loading'); f.onload = off; setTimeout(off, 6000); }
   $('frame').replaceWith(f);
+}
+
+// While Google is open here, a picture copied from a web page goes to the chosen item by itself.
+// Anything else on the clipboard (text, a screenshot, a file) is left alone.
+let clipState = '', clipLast = '', tookAt = -1e9, tookFor = '', watching = 0;
+async function copiedPicture() {
+  const [c] = await navigator.clipboard.read();
+  if (!c || !c.types.includes('image/png') || !c.types.includes('text/html')) return null;
+  const html = await (await c.getType('text/html')).text(); if (!/<img\b/i.test(html)) return null;
+  const png = await c.getType('image/png');
+  return { png, sig: html + '|' + png.size };
+}
+async function watchClipboard() {
+  const me = ++watching;
+  if (!navigator.clipboard || !navigator.clipboard.read) { clipState = 'denied'; drawDrop(); return; }
+  try { clipState = (await navigator.permissions.query({ name: 'clipboard-read' })).state; } catch { clipState = 'prompt'; }
+  drawDrop();
+  try { const c = await copiedPicture(); clipLast = c ? c.sig : ''; clipState = 'granted'; }     // what was copied before is not for this item
+  catch (e) { if (e.name === 'NotAllowedError' && document.hasFocus()) { clipState = 'denied'; drawDrop(); return; } clipState = 'granted'; }
+  drawDrop();
+  while (webOn && me === watching) {
+    await new Promise(r => setTimeout(r, 700));
+    if (!webOn || me !== watching || !document.hasFocus() || document.querySelector('dialog[open]')) continue;
+    let c; try { c = await copiedPicture(); } catch { continue; }
+    if (!c) { clipLast = ''; continue; }
+    if (c.sig === clipLast) continue;
+    clipLast = c.sig;
+    if (!webOn || !target || busy || fetching || performance.now() - lastPaste < 2500) continue;   // already taken with Ctrl+V
+    tookAt = performance.now(); tookFor = target.code;
+    addFiles([new File([c.png], 'picture.png', { type: 'image/png' })], true);
+  }
 }
 $('look').onsubmit = e => {
   e.preventDefault(); if (!$('words').value.trim()) return;
   if (cards.length && cards.every(c => c.done)) { dropCards(() => false); drawCards(); }   // room for Google
-  notice(); web(true);
+  notice(); web(true); watchClipboard();
 };
 $('googleClose').onclick = () => web(false);
 $('googleOut').onclick = () => { const q = $('words').value.trim(); if (q) call('google', { q }).catch(e => notice(explain(e))); };
@@ -433,7 +490,15 @@ async function loadPeople() {
   try { for (const [p, total, week] of (await call('people')).people) { const n = plainName(p), o = m.get(n) || { name: n, total: 0, week: 0 }; o.total += total; o.week += week; m.set(n, o); } } catch { }
   people = [...m.values()].sort((a, b) => b.total - a.total);
 }
-function setWho(n) { who = n; store.set('who', n); $('nameBox').close(); drawTop(); }
+let news = [];
+const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+function newsParts(list, title) {
+  return list.flatMap(([v, text]) => { const ul = el('ul'); for (const x of text[lang]) { const li = el('li'); li.append(guideText(x)); ul.append(li); } return [el(title, '', t.newsTitle(v)), ul]; });
+}
+// after an update: what changed since this computer's last version, once
+function showNews() { if (!news.length) return; $('newsText').replaceChildren(...newsParts(news, 'h2')); news = []; $('newsBox').showModal(); }
+$('newsOk').onclick = () => $('newsBox').close();
+function setWho(n) { who = n; store.set('who', n); $('nameBox').close(); drawTop(); showNews(); }
 function askName() {
   const last = store.get('who'), names = [...new Set([last, ...people.map(p => p.name)])].filter(n => n && !n.includes('\\'));
   $('names').replaceChildren(...names.map(n => { const b = el('button', n === last ? 'last' : '', n); b.type = 'button'; b.dir = 'auto'; b.onclick = () => setWho(n); return b; }));
@@ -511,7 +576,7 @@ function drawDone() {
   if (!list.length) { tray.replaceChildren(el('div', 'empty', added.length ? t.none : t.doneNone)); return; }
   tray.replaceChildren(...list.slice(0, shown).map(a => {
     const i = a.item, n = el('article', 'card'), pic = el('div', 'pic'), body = el('div', 'body'), nm = el('div', 'name', i.name), two = el('div', 'pair'), sw = el('button', '', t.swap), off = el('button', '', t.takeOff);
-    pic.dataset.id = i.id; nm.dir = 'auto';
+    pic.dataset.id = i.id; pic.append(el('span', 'spin')); nm.dir = 'auto';
     const b = el('div', 'file', t.by(a.by.replace(/ \([^()]*\)$/, '')) + (lang === 'ar' ? '، ' : ', ') + t.ago(a.age)); b.title = a.by;
     sw.onclick = () => takeOff(a, n, true); off.onclick = () => takeOff(a, n, false);
     two.append(sw, off); body.append(el('div', 'code', i.code), nm, b, two); n.append(pic, body); seen.observe(pic); return n;
@@ -545,6 +610,8 @@ function drawHelp() {
     }
     body.append(sec);
   }
+  const sec = el('section'), go = el('button', 'text', t.newsAll); go.onclick = () => sec.scrollIntoView({ block: 'start' });
+  nav.append(go); sec.append(el('h2', '', t.newsAll), ...newsParts(NEWS, 'h3')); body.append(sec);
   $('viewHelp').querySelector('.help-view').scrollTop = 0;
 }
 function tab(name) {
@@ -598,8 +665,8 @@ addEventListener('paste', e => {
   const f = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'));
   if (!f.length || busy || !$('gate').hidden || document.querySelector('dialog[open]')) return;
   e.preventDefault();
-  if (e.timeStamp - lastPaste < 1500) return;              // a double Ctrl+V must not put the same picture on the next item
-  lastPaste = e.timeStamp; tab('add'); addFiles(f.slice(0, 1), true);
+  if (e.timeStamp - lastPaste < 1500 || e.timeStamp - tookAt < 4000) return;              // a double Ctrl+V must not put the same picture on the next item
+  lastPaste = e.timeStamp; if (webOn && target) tookFor = target.code; tab('add'); addFiles(f.slice(0, 1), true);
 });
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
 addEventListener('pagehide', () => { fetch('/api/bye', { method: 'POST', headers: { 'X-Token': token }, keepalive: true }).catch(() => { }); });

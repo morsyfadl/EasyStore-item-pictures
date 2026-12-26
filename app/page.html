@@ -50,6 +50,22 @@ main{min-height:0;display:grid;grid-template-columns:360px 1fr}
 .rows b{direction:ltr;text-align:start}
 .rows span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rows .has{color:var(--ok)}
+.rows .group{position:sticky;top:0;z-index:1;background:#E3E5EA;border-bottom:1px solid var(--line);padding:5px 14px;font-size:14px;font-weight:700}
+.rows .web+.qty{margin-inline-start:0}
+.rows .wait-line{display:flex;gap:10px;align-items:center}
+.spin{display:inline-block;flex:none;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+.took{display:block;color:var(--ok)}
+.took:empty{display:none}
+/* the circle sits behind the frame: Google's page covers it as it appears */
+#web{position:relative}
+#web.loading::before{content:"";position:absolute;inset:0;margin:auto;width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin .9s linear infinite}
+.web-top,#frame{position:relative}
+#newsText h2{margin:0 0 4px}
+#newsText ul{margin:0 0 16px;padding-inline-start:22px}
+#newsText li{margin:6px 0}
+#newsBox{max-height:80vh;overflow:auto}
 .rows .note{padding:14px;color:var(--muted)}
 
 .work{min-height:0;display:flex;flex-direction:column}
@@ -59,7 +75,7 @@ main{min-height:0;display:grid;grid-template-columns:360px 1fr}
 .work>.web{margin:10px 18px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column}
 .web-top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line)}
 .web-top button{padding:3px 12px}
-#frame{flex:1;width:100%;min-height:0;border:0;color-scheme:light;background:#fff}
+#frame{flex:1;width:100%;min-height:0;border:0;color-scheme:light;background:none}
 main.web .drop{margin-top:12px;padding:10px 18px;border:3px dashed var(--ink)}
 main.web .drop.over{border-color:var(--brand)}
 main.web .look{margin-top:8px;padding:8px 10px}
@@ -161,6 +177,7 @@ progress{width:220px;height:12px;accent-color:var(--ok)}
 .help-view nav button{text-align:start;color:var(--ink)}
 .help-view>div{max-width:760px;padding:4px 0 40px}
 .help-view section{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px 22px;margin-top:18px;scroll-margin-top:14px}
+.help-view h3{margin:14px 0 0;font-size:16px}
 .help-view h2{margin:0 0 6px;font-size:19px}
 .help-view p,.help-view ol,.help-view ul{margin:6px 0}
 .help-view ol,.help-view ul{padding-inline-start:24px}
@@ -208,7 +225,7 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
   </section>
   <section class="work">
     <div class="drop" id="drop">
-      <div class="say"><strong id="dropTitle"></strong><span id="dropText"></span></div>
+      <div class="say"><strong id="dropTitle"></strong><span id="dropText"></span><b class="took" id="took" role="status"></b></div>
       <div class="do">
         <button id="pickFiles" data-t="pickFiles"></button>
         <button id="pickFolder" data-t="pickFolder"></button>
@@ -257,6 +274,7 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
 </main>
 
 <dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
+<dialog id="newsBox"><div id="newsText"></div><div class="do"><button class="strong" id="newsOk" data-t="ok"></button></div></dialog>
 <dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><div class="names" id="names"></div><label for="name" id="newName" data-t="newName"></label><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="strong" data-t="save"></button></div></form></dialog>
 <div id="gate"><div><h2 id="gateTitle"></h2><p id="gateText"></p><button class="main" id="gateRetry" data-t="retry" hidden></button></div></div>
 <script src="/guide.js"></script>

@@ -25,12 +25,14 @@ const GUIDE = {
         'دوس على الصنف، وبعدها دوس {google}. هيفتح جوه البرنامج ويدوّر باسم الصنف.',
         'لو النتايج مش مناسبة، غيّر الكلام ودوس {google} تاني. الاسم بالإنجليزي أو رقم القطعة بيجيب نتايج أحسن.',
         'دوس على الصورة عشان تكبر.',
-        'اسحب *الصورة الكبيرة* للمربع اللي فوق. الصورة الصغيرة بتطلع مش واضحة.',
+        'كليك يمين على *الصورة الكبيرة* واختار Copy image. الصورة هتتضاف للصنف لوحدها. الصورة الصغيرة بتطلع مش واضحة.',
         'البرنامج هينقلك للصنف اللي بعده ويدوّر عليه. لو مش عايزه، دوس {skip}.',
         'لما تخلص، دوس {googleClose} وراجع الصور.'
       ] },
-      '*لو السحب مانفعش:* كليك يمين على الصورة الكبيرة، اختار Copy image، حرّك الماوس على المربع اللي فوق ودوس Ctrl+V.',
-      '*لو Google مش ظاهر:* دوس {googleOut}، وانسخ الصورة من هناك والصقها هنا.'],
+      '*أول مرة بس:* Edge ممكن يسأل عن الحافظة (clipboard). دوس Allow أو السماح.',
+      '*لو الصورة ماتضافتش لوحدها:* حرّك الماوس على المربع اللي فوق ودوس Ctrl+V.',
+      'سحب الصورة من Google للمربع مش هينفع، المتصفح بيمنعه. استخدم Copy image.',
+      '*لو Google مش ظاهر:* دوس {googleOut}، وانسخ الصورة من هناك، وارجع هنا والصقها بـ Ctrl+V.'],
     ['صور من الجهاز',
       { list: [
         '*صورة واحدة:* دوس على الصنف، واسحب الصورة للمربع أو دوس {pickFiles}.',
@@ -70,7 +72,8 @@ const GUIDE = {
       ] }],
     ['القايمة والبحث',
       { list: [
-        'الترتيب: أصناف عليها صورة في موقعنا، بعدها الموجود في المخزن، بعدها الباقي. مفيش صنف مستخبي.',
+        'القايمة متقسمة مجموعات، وكل مجموعة مكتوب عليها عددها: اللي على موقعنا الأول، بعدهم الموجود في المخزن، بعدهم الباقي.',
+        'جوه كل مجموعة الترتيب بالكود، زي Easy Store. مفيش صنف مستخبي: انزل في القايمة وهتلاقيهم كلهم.',
         'ابحث بالكود، أو بأي كلام من الاسم بأي ترتيب، زي nozzle 0.4.',
         'شيل العلامة من {onlyMissing} عشان تشوف كل الأصناف.',
         'كلمة *متاح* جنب الصنف هي الكمية في كل المخازن مع بعض.'
@@ -79,13 +82,14 @@ const GUIDE = {
       { list: [
         '{tabWho}: كل واحد ضاف كام صورة، وفاضل قد إيه.',
         'لتغيير اللغة، دوس English فوق.',
-        'البرنامج بيحدّث نفسه لوحده أول ما يفتح.',
+        'البرنامج بيحدّث نفسه لوحده أول ما يفتح، وبيقولك إيه الجديد. الجديد في كل نسخة مكتوب في آخر الصفحة دي.',
         'ممكن أكتر من واحد يشتغل في نفس الوقت من أجهزة مختلفة. لو حد سبقك لصنف، صورتك مش هتترفع عليه. قسّموا الأصناف بينكم.'
       ] }],
     ['لو حصلت مشكلة',
       { table: [
         ['مش قادر يوصل لـ Easy Store', 'اتأكد من النت، ودوس {retry}.'],
         ['البرنامج اتقفل', 'اقفل الشباك وافتحه تاني من أيقونة سطح المكتب.'],
+        ['دايرة بتلف مكان الصورة', 'الصورة لسه بتتحمل، استنى شوية.'],
         ['الموقع مش بيسمح بتحميل الصورة', 'اختار صورة تانية، أو انسخها والصقها بـ Ctrl+V.'],
         ['أي حاجة تانية', 'صوّر الشاشة وابعتها لفضل.']
       ] }]
@@ -113,12 +117,14 @@ const GUIDE = {
         'Press the item, then press {google}. It opens inside the program and searches for the item name.',
         'If the results do not fit, change the words and press {google} again. An English name or a part number works best.',
         'Press a picture to make it bigger.',
-        'Drag the *big picture* to the box above. The small one comes out blurry.',
+        'Right-click the *big picture* and choose Copy image. It is added to the item by itself. The small one comes out blurry.',
         'The program moves to the next item and searches for it. To pass an item, press {skip}.',
         'When you finish, press {googleClose} and check the pictures.'
       ] },
-      '*If dragging does not work:* right-click the big picture, choose Copy image, move the mouse over the box above and press Ctrl+V.',
-      '*If Google does not show:* press {googleOut}, copy the picture there and paste it here.'],
+      '*First time only:* Edge may ask about the clipboard. Press Allow.',
+      '*If the picture is not added by itself:* move the mouse over the box above and press Ctrl+V.',
+      'Dragging a picture from Google to the box does not work, because the browser blocks it. Use Copy image.',
+      '*If Google does not show:* press {googleOut}, copy the picture there, then come back and paste it with Ctrl+V.'],
     ['Pictures from this computer',
       { list: [
         '*One picture:* press the item, then drag the picture to the box or press {pickFiles}.',
@@ -158,7 +164,8 @@ const GUIDE = {
       ] }],
     ['The list and the search',
       { list: [
-        'The order: items with a picture on our website, then items in stock, then the rest. No item is hidden.',
+        'The list is in groups, each with its count: items on our website first, then items in stock, then the rest.',
+        'Inside each group the order is by code, like Easy Store. No item is hidden: scroll down and they are all there.',
         'Search by code, or by any words of the name in any order, like nozzle 0.4.',
         'Untick {onlyMissing} to see every item.',
         '*Stock* next to an item is the quantity in all warehouses together.'
@@ -167,15 +174,44 @@ const GUIDE = {
       { list: [
         '{tabWho}: how many pictures each person added, and how much is left.',
         'To change the language, press عربي at the top.',
-        'The program updates itself when it opens.',
+        'The program updates itself when it opens and tells you what is new. The changes in every version are at the end of this page.',
         'Several people can work at the same time on different computers. If someone gets to an item first, yours will not be uploaded for it, so divide the items between you.'
       ] }],
     ['If something goes wrong',
       { table: [
         ['Cannot reach Easy Store', 'Check the internet, then press {retry}.'],
         ['The tool has closed', 'Close the window and open it again from the desktop icon.'],
+        ['A turning circle instead of a picture', 'The picture is still loading. Wait a little.'],
         ['The website does not let the picture be downloaded', 'Choose another picture, or copy it and paste it with Ctrl+V.'],
         ['Anything else', 'Take a screenshot and send it to Fadl.']
       ] }]
   ]
 };
+
+/* What changed, newest first. Shown once after an update, and at the end of the guide. */
+const NEWS = [
+  ['1.6.0', {
+    ar: [
+      'صور Google بقت أسهل: كليك يمين على الصورة الكبيرة واختار Copy image، وهتتضاف للصنف لوحدها. السحب مش هينفع عشان المتصفح بيمنعه.',
+      'القايمة بقت مجموعات مكتوب عليها عددها، وكل مجموعة بترتيب Easy Store.',
+      'كل الأصناف بتظهر في القايمة، انزل لحد الآخر.',
+      'دايرة بتلف لحد ما الصورة تتحمل.',
+      'رسالة بالجديد بعد كل تحديث.'
+    ],
+    en: [
+      'Pictures from Google are easier: right-click the big picture and choose Copy image, and it is added to the item by itself. Dragging does not work because the browser blocks it.',
+      'The list is in groups with their counts, each in the order of Easy Store.',
+      'Every item is in the list, just keep scrolling.',
+      'A turning circle shows while a picture is loading.',
+      'This message, after every update.'
+    ] }],
+  ['1.5.0', {
+    ar: ['Google بقى بيفتح جوه البرنامج.', 'شرح كامل في زرار {help}.'],
+    en: ['Google Images opens inside the program.', 'A full guide in the {help} button.'] }],
+  ['1.4.0', {
+    ar: ['الأصناف اللي ليها صورة على موقعنا بقت في أول القايمة.', 'تنبيه لو الصورة صغيرة.'],
+    en: ['Items with a picture on our website come first in the list.', 'A warning when a picture is small.'] }],
+  ['1.3.0', {
+    ar: ['صور من موقعنا.', 'مين ضاف كام صورة.', 'اختيار الاسم من قايمة.'],
+    en: ['Pictures from our website.', 'Who added how many pictures.', 'Choose your name from a list.'] }]
+];
