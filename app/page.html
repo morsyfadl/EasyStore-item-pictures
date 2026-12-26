@@ -190,6 +190,28 @@ progress{width:220px;height:12px;accent-color:var(--ok)}
 #help{color:#fff;font-weight:700}
 dialog{border:1px solid var(--ink);border-radius:4px;padding:24px;max-width:480px;width:calc(100% - 40px);color:var(--ink)}
 dialog::backdrop{background:rgba(20,22,26,.55)}
+dialog.wide{max-width:820px}
+.sure{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:640px){.sure{grid-template-columns:1fr}}
+.sure .pic{height:min(400px,50vh);display:grid;place-items:center;border:1px solid var(--line);border-radius:3px;padding:8px;outline:0}
+.sure .pic img{max-width:100%;max-height:min(382px,calc(50vh - 18px))}
+.sure .code{font-size:38px;line-height:1.1;font-weight:700;direction:ltr;text-align:start}
+[dir=rtl] .sure .code{text-align:right}
+.sure .name{font-size:19px;line-height:1.4;overflow-wrap:anywhere;margin:4px 0 12px}
+.sure .hint{margin:0 0 12px;color:var(--muted)}
+.sure .site:empty{display:none}
+.sure .site{border-inline-start:3px solid var(--line);padding-inline-start:10px;color:var(--muted);margin-bottom:12px}
+.sure .site div{color:var(--ink)}
+.sure .warn p{border:1px solid var(--alert);border-inline-start-width:6px;color:var(--alert);font-weight:700;padding:8px 12px;margin:0 0 8px}
+dialog small{font-weight:400;color:var(--muted);font-size:15px}
+.ask-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:46vh;overflow:auto;border:1px solid var(--line);padding:10px;background:var(--ground)}
+.ask-list .one{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ask-list img{height:96px;width:100%;object-fit:contain}
+.ask-list b{font-size:19px;direction:ltr;text-align:start}
+[dir=rtl] .ask-list b{text-align:right}
+.ask-list span{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.tick-row{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700}
+.tick-row input{width:20px;height:20px;flex:none}
 dialog h2{margin:0 0 8px;font-size:20px}
 dialog p{margin:0 0 18px;white-space:pre-line}
 dialog .do{display:flex;gap:10px;margin-top:18px}
@@ -273,7 +295,11 @@ dialog .do{display:flex;gap:10px;margin-top:18px}
   </div>
 </main>
 
-<dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
+<dialog id="ask"><h2 id="askTitle"></h2><p id="askText"></p><div class="ask-list" id="askList" hidden></div><label class="tick-row" id="askTickRow" hidden><input type="checkbox" id="askTick"> <span data-t="tick"></span></label><div class="do"><button class="main" id="askYes"></button><button id="askNo" data-t="back"></button></div></dialog>
+<dialog id="sure" class="wide"><h2><span data-t="isIt"></span> <small id="sureCount"></small></h2>
+  <div class="sure"><div class="pic" id="surePic" tabindex="-1"></div>
+    <div><div class="code" id="sureCode"></div><div class="name" id="sureName" dir="auto"></div><p class="hint" data-t="lookAt"></p><div class="site" id="sureSite"></div><div class="warn" id="sureWarn"></div></div></div>
+  <div class="do"><button class="strong" id="sureYes" data-t="yes"></button><button id="sureNo" data-t="no"></button></div></dialog>
 <dialog id="newsBox"><div id="newsText"></div><div class="do"><button class="strong" id="newsOk" data-t="ok"></button></div></dialog>
 <dialog id="nameBox"><form method="dialog" id="nameForm"><h2 data-t="nameTitle"></h2><p data-t="nameText"></p><div class="names" id="names"></div><label for="name" id="newName" data-t="newName"></label><input type="text" id="name" maxlength="60" autocomplete="off"><div class="do"><button class="strong" data-t="save"></button></div></form></dialog>
 <div id="gate"><div><h2 id="gateTitle"></h2><p id="gateText"></p><button class="main" id="gateRetry" data-t="retry" hidden></button></div></div>

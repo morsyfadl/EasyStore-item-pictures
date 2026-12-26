@@ -4,8 +4,8 @@ const pics = n => n === 1 ? 'صورة واحدة' : n === 2 ? 'صورتين' : n
 const T = {
   ar: {
     title: 'صور الأصناف', tabAdd: 'إضافة صور', tabDone: 'اللي اتضاف', tabWho: 'مين ضاف كام', qty: n => `متاح ${n}`, off: 'غير نشط',
-    fromSite: n => `صور من موقعنا (${n})`, siteLoading: 'بيجيب صور الموقع…', google: 'صور Google', googleOut: 'افتحها في شباك لوحدها', googleClose: 'اقفل Google', googleTip: 'دوس على الصورة عشان تكبر، وبعدها كليك يمين عليها واختار Copy image. هتتضاف لوحدها.', googleAsk: 'لو Edge سأل عن الحافظة (clipboard)، دوس Allow أو السماح. ده مرة واحدة بس.', googlePaste: 'دوس على الصورة عشان تكبر، وبعدها كليك يمين عليها واختار Copy image. حرّك الماوس هنا ودوس Ctrl+V.', took: c => `اتضافت صورة ${c} ✓`, g0: 'على موقعنا، وموجود في المخزن', g1: 'على موقعنا، ومش في المخزن', g2: 'موجود في المخزن', g3: 'مش في المخزن', gSite: 'على موقعنا', gRest: 'باقي الأصناف', siteWait: 'بيشوف مين له صورة على موقعنا…', newsTitle: v => `الجديد في نسخة ${v}`, newsAll: 'الجديد في كل نسخة', onSite: 'موقعنا', notOnSite: 'الكود ده مالوش صورة على موقعنا.', small: 'صورة صغيرة، ممكن تطلع مش واضحة', skip: 'اللي بعده', siteTag: 'موقعنا',
-    siteSays: 'على الموقع', sitePrice: p => `${p} جنيه`, checkSite: 'السعر مختلف عن الموقع، اتأكد إنه نفس الصنف', same: 'أيوه، نفس الصنف', siteAdded: n => `راجع ${pics(n)} من موقعنا قبل الرفع، ممكن الكود يكون لصنف تاني.`,
+    fromSite: n => `صور من موقعنا (${n})`, siteLoading: 'بيجيب صور الموقع…', google: 'صور Google', googleOut: 'افتحها في شباك لوحدها', googleClose: 'اقفل Google', googleTip: 'دوس على الصورة عشان تكبر، وبعدها كليك يمين عليها واختار Copy image. هتظهرلك عشان تتأكد منها.', googleAsk: 'لو Edge سأل عن الحافظة (clipboard)، دوس Allow أو السماح. ده مرة واحدة بس.', googlePaste: 'دوس على الصورة عشان تكبر، وبعدها كليك يمين عليها واختار Copy image. حرّك الماوس هنا ودوس Ctrl+V.', took: c => `اتضافت صورة ${c} ✓`, g0: 'على موقعنا، وموجود في المخزن', g1: 'على موقعنا، ومش في المخزن', g2: 'موجود في المخزن', g3: 'مش في المخزن', gSite: 'على موقعنا', gRest: 'باقي الأصناف', siteWait: 'بيشوف مين له صورة على موقعنا…', newsTitle: v => `الجديد في نسخة ${v}`, newsAll: 'الجديد في كل نسخة', onSite: 'موقعنا', notOnSite: 'الكود ده مالوش صورة على موقعنا.', small: 'صورة صغيرة، ممكن تطلع مش واضحة', skip: 'اللي بعده', siteTag: 'موقعنا',
+    siteSays: 'على الموقع', sitePrice: p => `${p} جنيه`, checkSite: 'السعر مختلف عن الموقع. ممكن الكود يكون لمنتج تاني هناك، اتأكد كويس.', isIt: 'هي دي صورة الصنف ده؟', isItOf: (a, b) => `${a} من ${b}`, yes: 'أيوه، هي دي', no: 'لا، شيلها', needCheck: 'محتاجة تتأكد منها', check: 'اتأكد منها', lookAt: 'قارن الصورة بالاسم: نفس القطعة، ونفس الموديل والمقاس؟', tick: 'بصيت على كل الصور وكل واحدة فوق الصنف الصح',
     whoTitle: 'مين ضاف كام', whoName: 'الاسم', whoWeek: 'آخر 7 أيام', whoAll: 'الكل', goalStock: (a, b) => `الموجود في المخزن: ${a} من ${b} ليهم صورة`, goalAll: (a, b) => `كل الأصناف: ${a} من ${b}`, newName: 'أو اكتب اسم جديد', help: 'المساعدة', helpBack: 'رجوع لإضافة الصور', lang: 'English',
     count: (a, b) => `<b>${a}</b> من ${b} صنف ليهم صورة`, who: n => `الاسم: ${n}`,
     search: 'ابحث بالكود أو الاسم', onlyMissing: 'اللي من غير صورة بس',
@@ -29,8 +29,8 @@ const T = {
   },
   en: {
     title: 'Item pictures', tabAdd: 'Add pictures', tabDone: 'Added', tabWho: 'Who added what', qty: n => `stock ${n}`, off: 'inactive',
-    fromSite: n => `Pictures from our website (${n})`, siteLoading: 'Getting the website pictures…', google: 'Google Images', googleOut: 'Open in a separate window', googleClose: 'Close Google', googleTip: 'Press a picture to make it bigger, then right-click it and choose Copy image. It is added by itself.', googleAsk: 'If Edge asks about the clipboard, press Allow. It asks only once.', googlePaste: 'Press a picture to make it bigger, then right-click it and choose Copy image. Move the mouse here and press Ctrl+V.', took: c => `Picture added for ${c} ✓`, g0: 'On our website, in stock', g1: 'On our website, not in stock', g2: 'In stock', g3: 'Not in stock', gSite: 'On our website', gRest: 'Other items', siteWait: 'Checking which items have a picture on our website…', newsTitle: v => `What is new in version ${v}`, newsAll: 'What is new in each version', onSite: 'website', notOnSite: 'This code has no picture on our website.', small: 'Small picture, it may look blurry', skip: 'Next item', siteTag: 'Our website',
-    siteSays: 'On the website', sitePrice: p => `${p} EGP`, checkSite: 'The website price is different, check it is the same item', same: 'Yes, same item', siteAdded: n => `Check ${n} picture${n > 1 ? 's' : ''} from our website before uploading, a code can belong to another product there.`,
+    fromSite: n => `Pictures from our website (${n})`, siteLoading: 'Getting the website pictures…', google: 'Google Images', googleOut: 'Open in a separate window', googleClose: 'Close Google', googleTip: 'Press a picture to make it bigger, then right-click it and choose Copy image. It opens here for you to check.', googleAsk: 'If Edge asks about the clipboard, press Allow. It asks only once.', googlePaste: 'Press a picture to make it bigger, then right-click it and choose Copy image. Move the mouse here and press Ctrl+V.', took: c => `Picture added for ${c} ✓`, g0: 'On our website, in stock', g1: 'On our website, not in stock', g2: 'In stock', g3: 'Not in stock', gSite: 'On our website', gRest: 'Other items', siteWait: 'Checking which items have a picture on our website…', newsTitle: v => `What is new in version ${v}`, newsAll: 'What is new in each version', onSite: 'website', notOnSite: 'This code has no picture on our website.', small: 'Small picture, it may look blurry', skip: 'Next item', siteTag: 'Our website',
+    siteSays: 'On the website', sitePrice: p => `${p} EGP`, checkSite: 'The website price is different. The code may belong to another product there, so look carefully.', isIt: 'Is this the picture of this item?', isItOf: (a, b) => `${a} of ${b}`, yes: 'Yes, this is it', no: 'No, remove it', needCheck: 'Needs your check', check: 'Check it', lookAt: 'Compare the picture with the name: same part, same model, same size?', tick: 'I looked at every picture and each one is above the right item',
     whoTitle: 'Who added what', whoName: 'Name', whoWeek: 'Last 7 days', whoAll: 'All', goalStock: (a, b) => `In stock: ${a} of ${b} have a picture`, goalAll: (a, b) => `All items: ${a} of ${b}`, newName: 'Or type a new name', help: 'Help', helpBack: 'Back to adding pictures', lang: 'عربي',
     count: (a, b) => `<b>${a}</b> of ${b} items have a picture`, who: n => `Name: ${n}`,
     search: 'Search by code or name', onlyMissing: 'Only items without a picture',
@@ -184,13 +184,12 @@ function addFiles(list, pasted) {
   notice();
   if (cards.length && cards.every(c => c.done)) dropCards(() => false);
   const only = target && files.length === 1 ? target : null;
-  if (only) dropCards(c => c.item !== only || c.done);    // the newest choice for an item wins
   for (const f of files) {
     const hit = only ? [only] : pasted ? null : matchName(f.name);
-    cards.push({ id: nextId++, file: f, pasted, url: URL.createObjectURL(f), item: hit && hit.length === 1 ? hit[0] : null, sharedBy: hit && hit.length > 1 ? hit.length : 0 });
+    cards.push({ id: nextId++, file: f, pasted, url: URL.createObjectURL(f), item: hit && hit.length === 1 ? hit[0] : null, sharedBy: hit && hit.length > 1 ? hit.length : 0, ok: !only });
   }
-  if (only) { if (webOn) next(only); else setTarget(null); }
   draw(); pump();
+  if (only) confirmFor(only, cards[cards.length - 1]);
 }
 function dropCards(keep) { cards = cards.filter(c => { if (keep(c)) return true; URL.revokeObjectURL(c.url); return false; }); }
 function stateOf(c) {
@@ -200,7 +199,7 @@ function stateOf(c) {
   if (!c.item) return ['fix', t.noItem];
   if (c.item.has) return ['skip', t.hasPic];
   if (c.broken) return ['fix', t.broken];
-  if (c.check) return ['fix', t.checkSite];
+  if (!c.ok) return ['fix', t.needCheck];
   if (cards.some(o => o !== c && !o.done && o.item === c.item)) return ['fix', t.dup];
   if (!c.blob) return ['', t.working];
   if (c.problem) return ['ready', t.failed];
@@ -211,7 +210,7 @@ const readyCards = () => cards.filter(c => !c.done && !c.sending && stateOf(c)[0
 function picker(c) {
   const box = el('div', 'pick'), inp = el('input'), ul = el('ul');
   inp.type = 'text'; inp.placeholder = t.noItemHint; inp.setAttribute('aria-label', t.noItem); ul.hidden = true;
-  const choose = i => { c.item = i; c.sharedBy = 0; draw(); pump(); };
+  const choose = i => { c.item = i; c.sharedBy = 0; c.ok = false; draw(); pump(); review([c]); };
   inp.oninput = () => {
     const found = search(inp.value, false).slice(0, 8);
     ul.replaceChildren(...found.map(i => { const li = el('li'), b = el('button', '', `${i.code}  ${i.name}`); b.dir = 'auto'; b.onclick = () => choose(i); li.append(b); return li; }));
@@ -242,7 +241,7 @@ function drawCard(c) {
   body.append(f);
   if (c.small && !c.done) body.append(el('div', 'small', t.small));
   body.append(el('div', 'state', text));
-  if (c.check && !c.item.has && !c.done) { const y = el('button', 'same', t.same); y.onclick = () => { c.check = false; drawCards(); pump(); }; body.append(y); }
+  if (c.item && !c.ok && !c.item.has && !c.done && !c.broken) { const y = el('button', 'same', t.check); y.onclick = () => review(cards.filter(o => o === c)); body.append(y); }
   n.append(pic, body);
   if (!c.done && !c.sending) { const x = el('button', 'x', '×'); x.title = t.remove; x.setAttribute('aria-label', t.remove); x.disabled = busy; x.onclick = () => { dropCards(o => o !== c); draw(); }; n.append(x); }
   if (c.node && c.node.isConnected) c.node.replaceWith(n);
@@ -355,25 +354,65 @@ async function loadSite() {
   siteLoading = false; store.set('site2', JSON.stringify({ at: Date.now(), list: [...m] })); store.set('site', ''); put(m);
 }
 const siteFor = i => (byCode.get(i.code) || []).length === 1 ? site.get(i.code) : null;
-const siteLeft = () => items.filter(i => !i.has && siteFor(i) && !cards.some(c => c.item === i));
+const siteLeft = () => items.filter(i => !i.has && siteFor(i) && !rejected.has(i.code) && !cards.some(c => c.item === i));
 const samePrice = (i, s) => i.price > 0 && s.price > 0 && Math.abs(i.price - s.price) <= 0.25 * Math.max(i.price, s.price);
 const toFile = async url => { const b = await call('fetch', { url }); return new File([b], decodeURIComponent(url.split(/[?#]/)[0].split('/').pop() || 'picture').slice(0, 120), { type: b.type }); };
 function addCard(item, file, more) {
-  dropCards(c => c.item !== item || c.done);
-  cards.push({ id: nextId++, file, url: URL.createObjectURL(file), item, sharedBy: 0, ...more });
+  const c = { id: nextId++, file, url: URL.createObjectURL(file), item, sharedBy: 0, ok: false, ...more };
+  cards.push(c); return c;
+}
+/* ---------- is this the right picture? ----------
+   A picture put on one item, or brought from the website, counts only after a person says yes here.
+   Closing the box without an answer keeps the picture waiting; it cannot be uploaded like that. */
+let reviewing = false;
+const rejected = new Set((() => { try { return JSON.parse(store.get('siteNo') || '[]'); } catch { return []; } })());
+async function review(list) {
+  if (reviewing) return 0;
+  reviewing = true; let yes = 0;
+  const d = $('sure');
+  for (const [n, c] of list.entries()) {
+    if (!cards.includes(c) || !c.item || c.item.has || c.broken) continue;
+    const i = c.item, im = el('img'); im.alt = ''; im.src = c.url;
+    try { await im.decode(); } catch { c.broken = true; drawCards(); continue; }
+    $('sureCount').textContent = list.length > 1 ? t.isItOf(n + 1, list.length) : '';
+    $('surePic').replaceChildren(im); $('sureCode').textContent = i.code; $('sureName').textContent = i.name;
+    const warn = [];
+    if (c.site) {
+      $('sureSite').replaceChildren(t.siteSays + (c.site.price ? ' (' + t.sitePrice(c.site.price) + ')' : '')); const nm = el('div', '', c.site.name); nm.dir = 'auto'; $('sureSite').append(nm);
+      if (c.check) warn.push(t.checkSite);
+    } else $('sureSite').replaceChildren();
+    if (Math.max(im.naturalWidth, im.naturalHeight) < 250) warn.push(t.small);
+    $('sureWarn').replaceChildren(...warn.map(w => el('p', '', w)));
+    d.returnValue = ''; $('sureYes').disabled = true; d.showModal(); $('surePic').focus();
+    const wait = setTimeout(() => { $('sureYes').disabled = false; }, 700);     // a double click must not answer by accident
+    const a = await new Promise(done => { d.onclose = () => done(d.returnValue); });
+    clearTimeout(wait);
+    if (a === 'yes') { c.ok = true; yes++; dropCards(o => o === c || o.item !== i || o.done); }       // the newest choice for an item wins
+    else if (a === 'no') { if (c.site) { rejected.add(i.code); store.set('siteNo', JSON.stringify([...rejected])); } dropCards(o => o !== c); }
+    drawCards(); pump();
+    if (!a) break;
+  }
+  reviewing = false; draw();
+  return yes;
+}
+$('sureYes').onclick = () => $('sure').close('yes'); $('sureNo').onclick = () => $('sure').close('no');
+// only a yes moves on to the next item
+async function confirmFor(i, c) {
+  if (!await review([c])) return;
+  if (webOn) { tookFor = i.code; next(i); } else if (c.site) next(i); else setTarget(null);
 }
 let fetching = false;
 $('fromSite').onclick = async () => {
   if (fetching || busy) return;
   fetching = true; $('fromSite').disabled = true; $('fromSite').textContent = t.siteLoading; notice();
   if (cards.length && cards.every(c => c.done)) dropCards(() => false);
-  let n = 0;
+  const got = [];
   for (const i of siteLeft().slice(0, 20)) {
     const s = siteFor(i);
-    try { addCard(i, await toFile(s.pics[0][0]), { site: s, check: !samePrice(i, s) }); n++; drawCards(); pump(); } catch (e) { if (e.code === 'closed') break; site.delete(i.code); }
+    try { got.push(addCard(i, await toFile(s.pics[0][0]), { site: s, check: !samePrice(i, s) })); drawCards(); pump(); } catch (e) { if (e.code === 'closed') break; site.delete(i.code); }
   }
   fetching = false; $('fromSite').disabled = false; draw(); pump();
-  if (n) notice(t.siteAdded(n));
+  review(got);
 };
 function showFinds(text) {
   const i = target, s = i && siteFor(i), tiles = (s ? s.pics : []).map(([url, small]) => {
@@ -398,8 +437,9 @@ async function take(f, b) {
   const i = target; if (!i || fetching) return;
   fetching = true; b.disabled = true; b.style.opacity = .4;
   try {
-    addCard(i, await toFile(f.url), f.site ? { site: f.site, check: !samePrice(i, f.site) } : {});
-    notice(); next(i);
+    const c = addCard(i, await toFile(f.url), { site: f.site, check: !samePrice(i, f.site) });
+    fetching = false; b.disabled = false; b.style.opacity = ''; notice(); draw(); pump();
+    confirmFor(i, c); return;
   } catch (e) { if (e.code === 'closed') gate(t.closedTitle, explain(e)); else { notice(explain(e)); b.remove(); } }
   fetching = false; draw(); pump();
 }
@@ -453,7 +493,7 @@ async function watchClipboard() {
     if (c.sig === clipLast) continue;
     clipLast = c.sig;
     if (!webOn || !target || busy || fetching || performance.now() - lastPaste < 2500) continue;   // already taken with Ctrl+V
-    tookAt = performance.now(); tookFor = target.code;
+    tookAt = performance.now();
     addFiles([new File([c.png], 'picture.png', { type: 'image/png' })], true);
   }
 }
@@ -477,11 +517,17 @@ async function drawWho() {
 }
 
 /* ---------- questions ---------- */
-function ask(title, text, yes) {
+function ask(title, text, yes, list) {
   $('askTitle').textContent = title; $('askText').textContent = text; $('askYes').textContent = yes;
-  const d = $('ask'); d.returnValue = ''; d.showModal(); $('askNo').focus();
-  return new Promise(r => { d.onclose = () => r(d.returnValue === 'yes'); });
+  $('askList').replaceChildren(...(list || []).map(c => {
+    const d = el('div', 'one'), im = el('img'), nm = el('span', '', c.item.name); im.src = c.url; im.alt = ''; nm.dir = 'auto';
+    d.append(im, el('b', '', c.item.code), nm); return d;
+  }));
+  $('askList').hidden = $('askTickRow').hidden = !list; $('askTick').checked = false; $('askYes').disabled = !!list;
+  const d = $('ask'); d.classList.toggle('wide', !!list); d.returnValue = ''; d.showModal(); $('askNo').focus(); $('askList').scrollTop = 0;
+  return new Promise(r => { d.onclose = () => { $('askList').replaceChildren(); r(d.returnValue === 'yes'); }; });
 }
+$('askTick').onchange = () => { $('askYes').disabled = !$('askTick').checked; };
 $('askYes').onclick = () => $('ask').close('yes');
 $('askNo').onclick = () => $('ask').close('');
 const plainName = p => p.replace(/ \([^()]*\)$/, '').trim();
@@ -518,7 +564,7 @@ $('send').onclick = async () => {
   if (!who) { askName(); return; }
   const list = readyCards();
   web(false);
-  if (!list.length || busy || !await ask(t.askTitle(list.length), t.askText, t.askYes)) return;
+  if (!list.length || busy || !await ask(t.askTitle(list.length), t.askText, t.askYes, list)) return;
   busy = true; notice(); let ok = 0, stop = null;
   $('prog').hidden = false; $('prog').max = list.length; $('prog').value = 0;
   for (const c of list) {
@@ -666,7 +712,7 @@ addEventListener('paste', e => {
   if (!f.length || busy || !$('gate').hidden || document.querySelector('dialog[open]')) return;
   e.preventDefault();
   if (e.timeStamp - lastPaste < 1500 || e.timeStamp - tookAt < 4000) return;              // a double Ctrl+V must not put the same picture on the next item
-  lastPaste = e.timeStamp; if (webOn && target) tookFor = target.code; tab('add'); addFiles(f.slice(0, 1), true);
+  lastPaste = e.timeStamp; tab('add'); addFiles(f.slice(0, 1), true);
 });
 addEventListener('beforeunload', e => { if (busy) e.preventDefault(); });
 addEventListener('pagehide', () => { fetch('/api/bye', { method: 'POST', headers: { 'X-Token': token }, keepalive: true }).catch(() => { }); });

@@ -15,22 +15,24 @@ const GUIDE = {
       { steps: [
         'دوس على الصنف من القايمة.',
         'صور الموقع هتظهر. دوس على الأحسن فيهم.',
-        'البرنامج هينقلك للصنف اللي بعده لوحده.'
+        'هتظهرلك الصورة كبيرة جنب الكود والاسم. لو هي نفس الصنف دوس {yes}، لو لأ دوس {no}.',
+        'بعد ما تأكد، البرنامج ينقلك للصنف اللي بعده.'
       ] },
-      '*لو عايز أسرع:* من غير ما تختار صنف، دوس {fromSite}. هيجيب صور 20 صنف مرة واحدة، وأنت تراجعهم.',
-      '*راجع كل صورة.* فيه أكواد على الموقع لمنتج تاني خالص. لو السعر مختلف، الصورة مش هتترفع غير لما تدوس {same}. لو مش نفس الصنف، شيلها من علامة ×.'],
+      '*لو عايز أسرع:* من غير ما تختار صنف، دوس {fromSite}. هيجيب صور 20 صنف، ويسألك عن كل واحدة لوحدها.',
+      '*قارن كل صورة بالاسم.* فيه أكواد على الموقع لمنتج تاني خالص. لو السعر مختلف، هتلاقي تحذير برتقالي.'],
     ['صور من Google',
       'للأصناف اللي مالهاش صورة على موقعنا.',
       { steps: [
         'دوس على الصنف، وبعدها دوس {google}. هيفتح جوه البرنامج ويدوّر باسم الصنف.',
         'لو النتايج مش مناسبة، غيّر الكلام ودوس {google} تاني. الاسم بالإنجليزي أو رقم القطعة بيجيب نتايج أحسن.',
         'دوس على الصورة عشان تكبر.',
-        'كليك يمين على *الصورة الكبيرة* واختار Copy image. الصورة هتتضاف للصنف لوحدها. الصورة الصغيرة بتطلع مش واضحة.',
-        'البرنامج هينقلك للصنف اللي بعده ويدوّر عليه. لو مش عايزه، دوس {skip}.',
+        'كليك يمين على *الصورة الكبيرة* واختار Copy image. الصورة الصغيرة بتطلع مش واضحة.',
+        'هتظهرلك الصورة جنب الكود والاسم. دوس {yes} أو {no}.',
+        'بعد ما تأكد، البرنامج ينقلك للصنف اللي بعده ويدوّر عليه. لو مش عايزه، دوس {skip}.',
         'لما تخلص، دوس {googleClose} وراجع الصور.'
       ] },
       '*أول مرة بس:* Edge ممكن يسأل عن الحافظة (clipboard). دوس Allow أو السماح.',
-      '*لو الصورة ماتضافتش لوحدها:* حرّك الماوس على المربع اللي فوق ودوس Ctrl+V.',
+      '*لو الصورة ماظهرتش لوحدها:* حرّك الماوس على المربع اللي فوق ودوس Ctrl+V.',
       'سحب الصورة من Google للمربع مش هينفع، المتصفح بيمنعه. استخدم Copy image.',
       '*لو Google مش ظاهر:* دوس {googleOut}، وانسخ الصورة من هناك، وارجع هنا والصقها بـ Ctrl+V.'],
     ['صور من الجهاز',
@@ -50,14 +52,14 @@ const GUIDE = {
     ['المراجعة والرفع',
       { steps: [
         'بص على كل كارت: الصورة فوق، والكود والاسم تحتها. لازم يكونوا نفس الصنف.',
-        'دوس {send}، وبعدها أكّد. مفيش حاجة بتتحفظ في Easy Store قبل كده.',
+        'دوس {send}. هتظهرلك كل الصور مرة أخيرة. راجعهم، علّم على {tick}، ودوس {askYes}. مفيش حاجة بتتحفظ في Easy Store قبل كده.',
         'لو الصنف كان مفتوح في Easy Store، اقفله وافتحه تاني عشان الصورة تظهر.'
       ] },
       'الكلام اللي تحت كل كارت معناه:',
       { table: [
         ['{ready}', 'تمام، هتترفع.'],
         ['{noItem}', 'البرنامج معرفش الصنف. اكتب الكود أو الاسم في الخانة واختاره.'],
-        ['{checkSite}', 'اتأكد إنه نفس الصنف، ودوس {same} أو شيل الصورة.'],
+        ['{needCheck}', 'لسه مأكدتش عليها، ومش هتترفع كده. دوس {check}.'],
         ['{dup}', 'شيل واحدة من الاتنين.'],
         ['{hasPic}', 'الصورة القديمة هتفضل زي ما هي. لو عايز تغيرها، شوف «لو الصورة غلط».'],
         ['{small}', 'هتترفع، بس الأحسن تجيب صورة أكبر.'],
@@ -107,22 +109,24 @@ const GUIDE = {
       { steps: [
         'Press the item in the list.',
         'Its website pictures appear. Press the best one.',
-        'The program moves to the next item by itself.'
+        'The picture opens big, beside the code and name. If it is the same item press {yes}, if not press {no}.',
+        'After you confirm, the program moves to the next item.'
       ] },
-      '*Faster:* with no item chosen, press {fromSite}. It brings the pictures of 20 items at once for you to check.',
-      '*Check every picture.* Some codes on the website belong to a different product. If the price is different, the picture is not uploaded until you press {same}. If it is not the same item, remove it with ×.'],
+      '*Faster:* with no item chosen, press {fromSite}. It brings the pictures of 20 items and asks you about each one.',
+      '*Compare every picture with the name.* Some codes on the website belong to a different product. If the price is different, you see an orange warning.'],
     ['Pictures from Google',
       'For items with no picture on our website.',
       { steps: [
         'Press the item, then press {google}. It opens inside the program and searches for the item name.',
         'If the results do not fit, change the words and press {google} again. An English name or a part number works best.',
         'Press a picture to make it bigger.',
-        'Right-click the *big picture* and choose Copy image. It is added to the item by itself. The small one comes out blurry.',
-        'The program moves to the next item and searches for it. To pass an item, press {skip}.',
+        'Right-click the *big picture* and choose Copy image. The small one comes out blurry.',
+        'The picture opens beside the code and name. Press {yes} or {no}.',
+        'After you confirm, the program moves to the next item and searches for it. To pass an item, press {skip}.',
         'When you finish, press {googleClose} and check the pictures.'
       ] },
       '*First time only:* Edge may ask about the clipboard. Press Allow.',
-      '*If the picture is not added by itself:* move the mouse over the box above and press Ctrl+V.',
+      '*If the picture does not open by itself:* move the mouse over the box above and press Ctrl+V.',
       'Dragging a picture from Google to the box does not work, because the browser blocks it. Use Copy image.',
       '*If Google does not show:* press {googleOut}, copy the picture there, then come back and paste it with Ctrl+V.'],
     ['Pictures from this computer',
@@ -142,14 +146,14 @@ const GUIDE = {
     ['Checking and uploading',
       { steps: [
         'Look at each card: the picture on top, the code and name under it. They must be the same item.',
-        'Press {send}, then confirm. Nothing is saved in Easy Store before that.',
+        'Press {send}. All the pictures are shown one last time. Look at them, tick {tick}, and press {askYes}. Nothing is saved in Easy Store before that.',
         'If the item was open in Easy Store, close it and open it again to see the picture.'
       ] },
       'What the words on a card mean:',
       { table: [
         ['{ready}', 'Good, it will be uploaded.'],
         ['{noItem}', 'The program does not know the item. Type the code or name in the box and choose it.'],
-        ['{checkSite}', 'Make sure it is the same item, then press {same} or remove the picture.'],
+        ['{needCheck}', 'You have not confirmed it yet, so it will not be uploaded. Press {check}.'],
         ['{dup}', 'Remove one of the two.'],
         ['{hasPic}', 'The old picture stays as it is. To change it, see "If a picture is wrong".'],
         ['{small}', 'It will be uploaded, but a bigger picture is better.'],
@@ -190,16 +194,27 @@ const GUIDE = {
 
 /* What changed, newest first. Shown once after an update, and at the end of the guide. */
 const NEWS = [
+  ['1.6.1', {
+    ar: [
+      'قبل ما أي صورة تتضاف لصنف، بتظهرلك كبيرة جنب الكود والاسم وتأكد عليها. البرنامج مش بينتقل للصنف اللي بعده غير بعد {yes}.',
+      'قبل الرفع بتشوف كل الصور مرة أخيرة، ولازم تعلّم إنك راجعتهم.',
+      'التحديث بيوصل أسرع بعد نشره.'
+    ],
+    en: [
+      'Before a picture is put on an item, it opens big beside the code and name and you confirm it. The program moves to the next item only after {yes}.',
+      'Before uploading you see all the pictures one last time and must tick that you checked them.',
+      'Updates arrive sooner after they are published.'
+    ] }],
   ['1.6.0', {
     ar: [
-      'صور Google بقت أسهل: كليك يمين على الصورة الكبيرة واختار Copy image، وهتتضاف للصنف لوحدها. السحب مش هينفع عشان المتصفح بيمنعه.',
+      'صور Google بقت أسهل: كليك يمين على الصورة الكبيرة واختار Copy image، والبرنامج هياخدها لوحده. السحب مش هينفع عشان المتصفح بيمنعه.',
       'القايمة بقت مجموعات مكتوب عليها عددها، وكل مجموعة بترتيب Easy Store.',
       'كل الأصناف بتظهر في القايمة، انزل لحد الآخر.',
       'دايرة بتلف لحد ما الصورة تتحمل.',
       'رسالة بالجديد بعد كل تحديث.'
     ],
     en: [
-      'Pictures from Google are easier: right-click the big picture and choose Copy image, and it is added to the item by itself. Dragging does not work because the browser blocks it.',
+      'Pictures from Google are easier: right-click the big picture and choose Copy image, and the program takes it by itself. Dragging does not work because the browser blocks it.',
       'The list is in groups with their counts, each in the order of Easy Store.',
       'Every item is in the list, just keep scrolling.',
       'A turning circle shows while a picture is loading.',

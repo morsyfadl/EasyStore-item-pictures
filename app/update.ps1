@@ -6,6 +6,9 @@
 # If anything is wrong, or there is no internet, the installed version simply starts.
 
 $UpdateBase = 'https://raw.githubusercontent.com/morsyfadl/EasyStore-item-pictures/main/release/'
+# The same latest.json, asked in the way GitHub refreshes sooner (1 minute, not 5). It answers a limited number
+# of times an hour, so the address above is used when it does not.
+$UpdateNow = 'https://api.github.com/repos/morsyfadl/EasyStore-item-pictures/contents/release/latest.json'
 
 # exactly this text is signed
 function Get-SignedText([string]$version, [string]$file, [string]$sha256) { return "item-pictures`n$version`n$file`n$sha256" }
@@ -24,6 +27,7 @@ function Get-WebBytes([string]$url, [int]$max, [int]$timeout) {
     $q = [Net.WebRequest]::Create($url)
     $q.Timeout = $timeout; $q.ReadWriteTimeout = $timeout
     $q.AllowAutoRedirect = $false; $q.UserAgent = 'ItemPictures'
+    if ($url -ceq $UpdateNow) { $q.Accept = 'application/vnd.github.raw+json' }
     $a = $q.GetResponse()
     try {
         if ([int]$a.StatusCode -ne 200) { throw 'the update page did not answer' }
@@ -47,7 +51,9 @@ function Install-Update([string]$app, [string]$version) {
     $keyFile = Join-Path $app 'update-key.xml'
     if (-not (Test-Path -LiteralPath $keyFile)) { return }
 
-    $info = [Text.Encoding]::UTF8.GetString((Get-WebBytes ($UpdateBase + 'latest.json') 4096 4000)) | ConvertFrom-Json
+    $raw = $null
+    try { $raw = Get-WebBytes $UpdateNow 4096 3000 } catch { $raw = Get-WebBytes ($UpdateBase + 'latest.json') 4096 4000 }
+    $info = [Text.Encoding]::UTF8.GetString($raw) | ConvertFrom-Json
     $new = [string]$info.version; $file = [string]$info.file; $sha = [string]$info.sha256
     if ($new -notmatch '^\d{1,4}\.\d{1,4}\.\d{1,4}$' -or $file -cne "ItemPictures-$new.zip" -or $sha -notmatch '^[0-9A-F]{64}$') { throw 'the update information is not valid' }
     if ([version]$new -le [version]$version) { return }   # never goes back to an older version

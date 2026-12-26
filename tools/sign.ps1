@@ -125,7 +125,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'git could not save the release' }
     & git -C $Repo push --quiet origin main
     if ($LASTEXITCODE -ne 0) { throw 'signed, but GitHub refused the upload. Run this again; if it repeats, tell Claude.' }
-    Write-Host "  PUBLISHED $v. Installed copies update the next time they are opened."
+    Write-Host "  PUBLISHED $v. Wait 2 minutes, then open the program: it updates itself."
     Write-Host '  The Releases page follows in about a minute.'
 } catch {
     Write-Host ''
