@@ -51,12 +51,12 @@ Press **More info**, then **Run anyway** (pictures above). It appears because th
 
 - It puts a picture on an item that has none, and takes off a picture that it added itself.
 - It works as a database user that the server allows to change only the item picture. It checks this at every connection and stops if it is not true.
-- Every change is written to a log table in the same database.
-- Pictures can come from this computer, the clipboard, the company's website, or Google Images, which is shown inside the program. The website address is kept in the database, not here.
+- Every change is written to a log outside Easy Store's database: which picture, when, and the name the person chose. Apart from the pictures, the program stores nothing in Easy Store.
+- Pictures can come from this computer, the clipboard, the company's website, or Google Images, which is shown inside the program. The website address is kept with the log, not here.
 
 ## No secrets here
 
-There is no password, server address or key in this repository. The program uses the connection that Easy Store already has on the computer. `tools/sign.ps1` compares every file with that real login before each release and refuses to continue if any part of it appears.
+There is no password, Easy Store server address or private key in this repository. The program uses the connection that Easy Store already has on the computer, and opens the log with a one-way key made from it (`app/log.ps1`). `tools/sign.ps1` compares every file with that real login before each release and refuses to continue if any part of it appears.
 
 ## Updates
 
@@ -66,7 +66,7 @@ An installed copy looks at `release/latest.json` each time it opens. A new versi
 
 | Folder | What it is |
 |---|---|
-| `app` | The program: `server.ps1` (window), `engine.ps1` (all database statements), `update.ps1`, `page.html`, `app.js`, `guide.js` (the user guide) |
+| `app` | The program: `server.ps1` (window), `engine.ps1` (all database statements), `log.ps1` (who added what), `update.ps1`, `page.html`, `app.js`, `guide.js` (the user guide) |
 | `setup` | Install, launch and uninstall. `Item Pictures.exe` is built from `tools/exe` |
 | `tools` | Signing and publishing a new version, owner only |
 | `docs` | Pictures for this page |

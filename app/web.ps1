@@ -72,7 +72,7 @@ function Get-WebPicture([string]$url) {
 }
 function Get-ShopPage([int]$page) {
     if ($page -lt 1 -or $page -gt 40) { Stop-With 'web_refused' }
-    $shop = (Get-Setting 'shop_url').TrimEnd('/')
+    $shop = (Get-ShopUrl).TrimEnd('/')
     if (-not $shop) { Stop-With 'no_shop' }
     return (Get-Web ($shop + '/wp-json/wc/store/v1/products?per_page=100&page=' + $page) 6000000).bytes   # WooCommerce's public list
 }

@@ -6,7 +6,7 @@
 # anything else, the tool refuses to work. It cannot create or delete that user.
 #
 # Every SQL statement is fixed text in this file; values always travel as parameters.
-# Every change is written to the table ItemPictureLog, which that user cannot edit or delete from.
+# Every change is written to a log outside EasyStore (log.ps1). Nothing of this tool is stored in EasyStore except the pictures.
 
 $Sql = @{
     who = "SELECT USER_NAME()"
@@ -21,33 +21,18 @@ $Sql = @{
             "FROM dbo.Items i LEFT JOIN (SELECT ItemID, SUM(Quantity) AS Qty FROM dbo.Store GROUP BY ItemID) q ON q.ItemID = i.ID " +
             "WHERE LTRIM(RTRIM(ISNULL(i.Barcode, ''))) <> '' ORDER BY i.Barcode"
     can_stock  = "SELECT CASE WHEN HAS_PERMS_BY_NAME('dbo.Store', 'OBJECT', 'SELECT', 'Quantity', 'COLUMN') = 1 AND HAS_PERMS_BY_NAME('dbo.Items', 'OBJECT', 'SELECT', 'Price', 'COLUMN') = 1 THEN 1 ELSE 0 END"
-    can_settings = "SELECT CASE WHEN HAS_PERMS_BY_NAME('dbo.ItemPictureSettings', 'OBJECT', 'SELECT') = 1 THEN 1 ELSE 0 END"
-    setting = "SELECT Value FROM dbo.ItemPictureSettings WHERE Name = @name"
-
-    # who added how many of the pictures that are there now
-    people = "SELECT l.PcUser, COUNT(*) AS Total, SUM(CASE WHEN l.ServerTime > DATEADD(day, -7, GETDATE()) THEN 1 ELSE 0 END) AS Week FROM dbo.ItemPictureLog l " +
-             "WHERE l.Action = 'add' AND NOT EXISTS (SELECT 1 FROM dbo.ItemPictureLog u WHERE u.Action = 'undo' AND u.ItemID = l.ItemID AND u.ID > l.ID) GROUP BY l.PcUser"
-
     picture = "SELECT Picture FROM dbo.Items WHERE ID = @id"
 
-    # what this user could change apart from the picture and the log: must be 0
+    # what this user could change apart from the picture: must be 0 (ItemPictureLog: the log's old place, being removed)
     excess = "SELECT COUNT(*) FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id JOIN sys.columns c ON c.object_id = t.object_id " +
              "WHERE (HAS_PERMS_BY_NAME(QUOTENAME(s.name) + '.' + QUOTENAME(t.name), 'OBJECT', 'UPDATE', c.name, 'COLUMN') = 1 AND NOT (t.name = 'Items' AND c.name = 'Picture')) " +
              "OR (HAS_PERMS_BY_NAME(QUOTENAME(s.name) + '.' + QUOTENAME(t.name), 'OBJECT', 'INSERT') = 1 AND t.name <> 'ItemPictureLog') " +
              "OR HAS_PERMS_BY_NAME(QUOTENAME(s.name) + '.' + QUOTENAME(t.name), 'OBJECT', 'DELETE') = 1 " +
              "OR HAS_PERMS_BY_NAME(QUOTENAME(s.name) + '.' + QUOTENAME(t.name), 'OBJECT', 'ALTER') = 1"
-
-    # pictures this tool added that are still there, newest first
-    recent = "SELECT TOP 5000 l.ItemID, l.PcUser, DATEDIFF(second, l.ServerTime, GETDATE()) AS Age FROM dbo.ItemPictureLog l WHERE l.Action = 'add' " +
-             "AND NOT EXISTS (SELECT 1 FROM dbo.ItemPictureLog u WHERE u.Action = 'undo' AND u.ItemID = l.ItemID AND u.ID > l.ID) ORDER BY l.ID DESC"
-
-    added = "SELECT TOP 1 l.Code, l.Sha256 FROM dbo.ItemPictureLog l WHERE l.Action = 'add' AND l.ItemID = @id " +
-            "AND NOT EXISTS (SELECT 1 FROM dbo.ItemPictureLog u WHERE u.Action = 'undo' AND u.ItemID = l.ItemID AND u.ID > l.ID) ORDER BY l.ID DESC"
 }
 $SqlWrite = @{
     set_picture   = "UPDATE dbo.Items SET Picture = @pic WHERE ID = @id AND UPPER(LTRIM(RTRIM(Barcode))) = @code AND ISNULL(DATALENGTH(Picture), 0) = 0"
     clear_picture = "UPDATE dbo.Items SET Picture = NULL WHERE ID = @id"
-    add_log       = "INSERT INTO dbo.ItemPictureLog (Action, ItemID, Code, FileName, Bytes, Sha256, PcUser) VALUES (@action, @id, @code, @file, @bytes, @sha, @pc)"
     # must be refused by the server; it could not change a row even if it were allowed
     price_test    = "UPDATE dbo.Items SET Price = Price WHERE 1 = 0"
 }
@@ -132,15 +117,6 @@ function Get-Db {
 }
 function Close-Db { if ($script:Db) { try { $script:Db.Dispose() } catch { } }; $script:Db = $null }
 
-# shop_url: kept in the database, never in these files
-function Get-Setting([string]$name) {
-    $cn = Get-Db
-    if ([int](Read-Value $cn 'can_settings' $null $null) -ne 1) { return '' }
-    $v = Read-Value $cn 'setting' @{ '@name' = $name } $null
-    if ($v -is [string]) { return $v.Trim() }
-    return ''
-}
-
 # --- pictures ------------------------------------------------------------------------
 function Get-Sha([byte[]]$b) {
     $h = [Security.Cryptography.SHA256]::Create()
@@ -168,35 +144,39 @@ function Test-Jpeg([byte[]]$b) {
 function Limit([string]$s, [int]$n) { if ($s.Length -gt $n) { return $s.Substring(0, $n) }; return $s }
 function Get-Who([string]$name) { return Limit ('{0} ({1}\{2})' -f (Limit $name.Trim() 60), $env:COMPUTERNAME, $env:USERNAME) 200 }
 
-# The picture and its log line are saved together or not at all
+# First a line in the log, then the picture, then the line is closed. No line, no picture.
 function Add-Picture([int]$id, [string]$code, [string]$file, [string]$who, [byte[]]$pic) {
     if (-not (Test-Jpeg $pic)) { Stop-With 'bad_picture' }
     $sha = Get-Sha $pic
     $cn = Get-Db
-    $tx = $cn.BeginTransaction()
+    $line = Start-LogLine 'add' $id (Limit $code 100) (Limit $file 260) $pic.Length $sha (Get-Who $who)
+    $tx = $null
     try {
+        $tx = $cn.BeginTransaction()
         $rows = Invoke-Write $cn 'set_picture' @{ '@pic' = $pic; '@id' = $id; '@code' = $code } $tx
         if ($rows -ne 1) { Stop-With 'has_picture' }
         [byte[]]$back = Read-Value $cn 'picture' @{ '@id' = $id } $tx
         if ((Get-Sha $back) -ne $sha) { Stop-With 'not_saved' }
-        [void](Invoke-Write $cn 'add_log' @{ '@action' = 'add'; '@id' = $id; '@code' = (Limit $code 100); '@file' = (Limit $file 260); '@bytes' = $pic.Length; '@sha' = $sha; '@pc' = (Get-Who $who) } $tx)
-        $tx.Commit()
-    } catch { $err = $_; try { $tx.Rollback() } catch { }; throw $err }
+    } catch { $err = $_; if ($tx) { try { $tx.Rollback() } catch { } }; Stop-LogLine $line $false; throw $err }
+    $tx.Commit()   # if this fails nobody knows whether it was saved: the line stays open for Close-OldLines
+    Stop-LogLine $line $true
 }
 
 # Takes off a picture only if this tool added it and nobody has changed it since
 function Remove-Picture([int]$id, [string]$who) {
+    $a = (Invoke-Log 'added' @{ p_item = $id }) | ConvertFrom-Json
+    if (-not $a -or -not $a.sha) { Stop-With 'not_ours' }
+    $code = [string]$a.code; $sha = [string]$a.sha
     $cn = Get-Db
-    $t = Read-Table $cn 'added' @{ '@id' = $id }
-    if ($t.Rows.Count -ne 1) { Stop-With 'not_ours' }
-    $code = [string]$t.Rows[0]['Code']; $sha = [string]$t.Rows[0]['Sha256']
-    $tx = $cn.BeginTransaction()
+    $line = Start-LogLine 'undo' $id $code '' 0 $sha (Get-Who $who)
+    $tx = $null
     try {
+        $tx = $cn.BeginTransaction()
         $v = Read-Value $cn 'picture' @{ '@id' = $id } $tx
         if ($v -isnot [byte[]] -or (Get-Sha $v) -ne $sha) { Stop-With 'not_ours' }
         if ((Invoke-Write $cn 'clear_picture' @{ '@id' = $id } $tx) -ne 1) { Stop-With 'not_saved' }
-        [void](Invoke-Write $cn 'add_log' @{ '@action' = 'undo'; '@id' = $id; '@code' = $code; '@file' = ''; '@bytes' = 0; '@sha' = $sha; '@pc' = (Get-Who $who) } $tx)
-        $tx.Commit()
-    } catch { $err = $_; try { $tx.Rollback() } catch { }; throw $err }
+    } catch { $err = $_; if ($tx) { try { $tx.Rollback() } catch { } }; Stop-LogLine $line $false; throw $err }
+    $tx.Commit()
+    Stop-LogLine $line $true
     return $code
 }

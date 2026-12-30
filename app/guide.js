@@ -196,6 +196,9 @@ const GUIDE = {
 
 /* What changed, newest first. Shown once after an update, and at the end of the guide. */
 const NEWS = [
+  ['1.7.0', {
+    ar: ['سجل مين ضاف إيه بقى محفوظ بره Easy Store. مفيش حاجة هتتغير في شغلك، بس لازم يكون فيه نت.'],
+    en: ['The record of who added what is now kept outside Easy Store. Nothing changes for you, but the internet must be working.'] }],
   ['1.6.3', {
     ar: ['زراير التبديل والشيل في صفحة {tabDone} بقت على خط واحد.', 'الاسم والوقت تحت كل صورة بقوا مترتبين صح.', 'اسم الصنف بقى تحت الكود بالظبط.'],
     en: ['The Replace and Remove buttons on the {tabDone} page are in one line.', 'The name and time under each picture are in the right order.'] }],

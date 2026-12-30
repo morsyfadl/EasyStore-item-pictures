@@ -32,7 +32,7 @@ function Show-Box([string]$text) {
     try { [void](New-Object -ComObject WScript.Shell).Popup($text, 0, 'Item Pictures', 48) } catch { Write-Host $text }
 }
 
-try { . (Join-Path $App 'engine.ps1'); . (Join-Path $App 'web.ps1') }
+try { . (Join-Path $App 'engine.ps1'); . (Join-Path $App 'log.ps1'); . (Join-Path $App 'web.ps1') }
 catch { Show-Box ('Item Pictures could not start: ' + $_.Exception.Message); exit 1 }
 
 $LogDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'ItemPictures'
@@ -166,7 +166,8 @@ function Invoke-Api([string]$name, $req, $res) {
         'items' {
             $cn = Get-Db
             $full = [int](Read-Value $cn 'can_stock' $null $null) -eq 1
-            $shop = 'false'; if (Get-Setting 'shop_url') { $shop = 'true' }
+            $shop = 'false'; if (Get-ShopUrl) { $shop = 'true' }
+            try { Close-OldLines } catch { $cn = Get-Db }
             $t = Read-Table $cn $(if ($full) { 'items_full' } else { 'items' }) $null
             $inv = [Globalization.CultureInfo]::InvariantCulture
             $b = New-Object Text.StringBuilder
@@ -181,11 +182,8 @@ function Invoke-Api([string]$name, $req, $res) {
             [void]$b.Append(']}')
             Send-Json $res $b.ToString()
         }
-        'recent' {
-            $t = Read-Table (Get-Db) 'recent' $null
-            $rows = @(foreach ($r in $t.Rows) { '[{0},{1},{2}]' -f [int]$r['ItemID'], [int]$r['Age'], (ConvertTo-JsonText ([string]$r['PcUser'])) })
-            Send-Json $res ('{"recent":[' + ($rows -join ',') + ']}')
-        }
+        'recent' { Send-Json $res (Invoke-Log 'list' $null) }
+        'people' { Send-Json $res (Invoke-Log 'list' $null) }
         'picture' {
             $v = Read-Value (Get-Db) 'picture' @{ '@id' = [int]$q['item'] } $null
             if ($v -is [byte[]]) { Send $res 200 'image/jpeg' $v } else { Stop-With 'not_ours' }
@@ -202,11 +200,6 @@ function Invoke-Api([string]$name, $req, $res) {
             $code = Remove-Picture ([int]$q['item']) ([string]$q['who'])
             Write-Log ('UNDO  item {0}  {1}  by {2}' -f $q['item'], $code, $q['who'])
             Send-Json $res '{"ok":true}'
-        }
-        'people' {
-            $t = Read-Table (Get-Db) 'people' $null
-            $rows = @(foreach ($r in $t.Rows) { '[{0},{1},{2}]' -f (ConvertTo-JsonText ([string]$r['PcUser'])), [int]$r['Total'], [int]$r['Week'] })
-            Send-Json $res ('{"people":[' + ($rows -join ',') + ']}')
         }
         'shop'   { Send $res 200 'application/json; charset=utf-8' (Get-ShopPage ([int]$q['page'])) }
         'google' { Open-Google ([string]$q['q']); Send-Json $res '{"ok":true}' }
